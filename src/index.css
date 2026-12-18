@@ -192,7 +192,7 @@ html[dir='rtl'] .font-hero-editorial {
 }
 
 .partner-marquee-track {
-  animation: marquee-x 34s linear infinite;
+  animation: marquee-x 54s linear infinite;
   will-change: transform;
 }
 

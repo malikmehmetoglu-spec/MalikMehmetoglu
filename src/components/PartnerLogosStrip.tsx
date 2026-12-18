@@ -4,7 +4,7 @@ interface PartnerLogosStripProps {
   locale: Locale;
 }
 
-const PARTNER_LOGOS = Array.from({ length: 16 }, (_, idx) => {
+const PARTNER_LOGOS = Array.from({ length: 27 }, (_, idx) => {
   const num = String(idx + 1).padStart(2, '0');
   return {
     id: `partner-${num}`,
