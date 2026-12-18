@@ -1745,7 +1745,7 @@ export function loadPortfolioData(): PortfolioData {
         ? DEFAULT_HERO_PORTRAIT
         : savedHeroUrl;
 
-    const savedProfile = parsed.profile ?? {};
+    const savedProfile: Partial<PortfolioData['profile']> = parsed.profile ?? {};
     const migratedHeadlineLine1 =
       savedProfile.headlineLine1?.ar === 'تصميم عوالم بصرية.'
         ? { ...savedProfile.headlineLine1, ar: DEFAULT_PORTFOLIO_DATA.profile.headlineLine1.ar }

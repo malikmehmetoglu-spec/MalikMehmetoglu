@@ -337,9 +337,11 @@ export default function App() {
       <footer className="screen-only relative z-[10] border-t border-[#FFB347]/15 mt-8">
         <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#8C7761]">
           <div className="flex items-center gap-3">
-            <span className="font-display font-bold text-[#FDF6EC]">
-              {data.profile.fullName[locale]}
-            </span>
+            <img
+              src="/assets/logo/logo-white.png"
+              alt={data.profile.fullName[locale]}
+              className="h-6 w-auto object-contain opacity-90 select-none"
+            />
             <span aria-hidden="true">·</span>
             <span>© {new Date().getFullYear()}</span>
           </div>

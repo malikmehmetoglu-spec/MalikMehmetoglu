@@ -17,9 +17,11 @@ export function PrintCvLayout({ data, locale }: PrintCvLayoutProps) {
       {/* Top Editorial Header */}
       <div className="border-b-2 border-[#D97706] pb-4 mb-5 flex items-start justify-between gap-6">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#110B06]">
-            {data.profile.fullName[locale]}
-          </h1>
+          <img
+            src="/assets/logo/logo-dark.png"
+            alt={data.profile.fullName[locale]}
+            className="h-9 w-auto object-contain mb-2"
+          />
           <p className="text-xs font-semibold text-[#B45309] mt-0.5">
             {data.profile.roles.map((r) => r[locale]).join(' · ')}
           </p>

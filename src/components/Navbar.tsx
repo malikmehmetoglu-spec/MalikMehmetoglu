@@ -103,7 +103,7 @@ export function Navbar({
               : 'bg-[#080503]/45 backdrop-blur-md border border-[#FFB347]/15'
           }`}
         >
-          {/* Brand Wordmark */}
+          {/* Brand Logo */}
           <a
             href="#hero"
             onClick={(e) => {
@@ -111,15 +111,15 @@ export function Navbar({
               soundEngine.playClick();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2.5 whitespace-nowrap shrink-0 group"
+            aria-label={brandName}
+            className="flex items-center whitespace-nowrap shrink-0 group py-1"
             data-cursor="HOME"
           >
-            <span className="w-7 h-7 rounded-full bg-gradient-to-br from-[#F59E0B] to-[#7C2D12] text-[#080503] font-display font-extrabold text-xs flex items-center justify-center shadow-[0_0_16px_rgba(245,158,11,0.35)]">
-              {monogram}
-            </span>
-            <span className="font-display font-bold text-sm tracking-tight text-[#FDF6EC] group-hover:text-[#FFD166] transition-colors hidden sm:inline">
-              {brandName}
-            </span>
+            <img
+              src="/assets/logo/logo-white.png"
+              alt={brandName}
+              className="h-7 sm:h-8 w-auto object-contain opacity-95 group-hover:opacity-100 group-hover:drop-shadow-[0_0_12px_rgba(255,209,102,0.45)] transition-all duration-300 select-none"
+            />
           </a>
 
           {/* Center Anchor Links with sliding amber indicator */}
