@@ -320,7 +320,7 @@ export function Hero({
       id="hero"
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-0 lg:h-[100svh] lg:min-h-[760px] overflow-hidden bg-[#080503] flex flex-col justify-end lg:justify-center"
+      className="relative w-full min-h-0 lg:min-h-[100svh] overflow-hidden bg-[#080503] flex flex-col justify-end lg:justify-center"
       style={{ perspective: 1400 }}
     >
       {/* Layer 1: Volumetric Warm Amber Depth Aura drifting inversely to pointer */}
@@ -352,7 +352,7 @@ export function Hero({
                 opacity: exitPortraitOpacity,
               }
         }
-        className="absolute inset-x-0 top-14 sm:top-16 lg:inset-0 h-[250px] sm:h-[340px] lg:h-full z-[2] origin-center will-change-transform"
+        className="absolute inset-x-0 top-14 sm:top-16 lg:top-16 lg:bottom-0 h-[250px] sm:h-[340px] lg:h-auto z-[2] origin-center will-change-transform"
       >
         {!imgFailed ? (
           <img
@@ -360,7 +360,7 @@ export function Hero({
             alt={data.profile.fullName[locale]}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className={`w-full h-full object-cover object-[28%_14%] sm:object-[25%_16%] lg:object-[14%_20%] select-none transition-transform duration-700 ${
+            className={`w-full h-full object-cover object-[28%_14%] sm:object-[25%_16%] lg:object-[16%_8%] select-none transition-transform duration-700 ${
               isRtl ? '-scale-x-100' : ''
             }`}
           />
@@ -387,7 +387,7 @@ export function Hero({
           className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,5,3,0.55) 0%, rgba(8,5,3,0.0) 22%, rgba(8,5,3,0.08) 54%, rgba(8,5,3,0.88) 84%, #080503 100%)',
+              'linear-gradient(180deg, #080503 0%, rgba(8,5,3,0.35) 10%, rgba(8,5,3,0.0) 24%, rgba(8,5,3,0.06) 58%, rgba(8,5,3,0.88) 86%, #080503 100%)',
           }}
         />
         {/* Clean Mobile Portrait Top & Bottom Feathering (keeps face 100% clear & uncropped) */}
@@ -415,7 +415,7 @@ export function Hero({
             ? undefined
             : { y: exitHudY, opacity: exitHudOpacity }
         }
-        className="relative z-[10] w-full max-w-[1360px] mx-auto px-4 sm:px-8 pt-[275px] sm:pt-[370px] pb-8 lg:pt-20 lg:pb-12"
+        className="relative z-[10] w-full max-w-[1360px] mx-auto px-4 sm:px-8 pt-[275px] sm:pt-[370px] pb-8 lg:pt-28 xl:pt-32 lg:pb-14"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
           {/* Left-Center Portrait Breathing Column (Desktop strictly open so face, beard, gaze stay 100% unobstructed) */}
@@ -474,7 +474,7 @@ export function Hero({
           </div>
 
           {/* Right Half Open Amber Canvas: Main Typographic & Telemetry HUD with extra breathing room from portrait */}
-          <div className="lg:col-span-6 lg:ps-8 xl:ps-12 flex flex-col gap-3.5 sm:gap-5">
+          <div className="lg:col-span-6 lg:ps-8 xl:ps-12 flex flex-col gap-3.5 sm:gap-4">
             {/* Live Availability Telemetry Strip (Clock + Live Cursor XY Coordinates) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -509,8 +509,8 @@ export function Hero({
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className={`font-hero-display font-extrabold text-[1.75rem] sm:text-[2.6rem] lg:text-[clamp(2.5rem,4.3vw,3.95rem)] text-[#FDF6EC] text-balance ${
-                  isRtl ? 'leading-[1.28]' : 'leading-[1.06]'
+                className={`font-hero-display font-extrabold text-[1.75rem] sm:text-[2.5rem] lg:text-[clamp(2.15rem,3.4vw,3.35rem)] text-[#FDF6EC] text-balance ${
+                  isRtl ? 'leading-[1.28]' : 'leading-[1.08]'
                 }`}
               >
                 <span className="block">{data.profile.headlineLine1[locale]}</span>
