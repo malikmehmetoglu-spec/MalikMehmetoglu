@@ -110,7 +110,7 @@ export interface DigitalLabApp {
   urlDisplay: string;
   liveUrl: string;
   githubUrl: string;
-  previewType: 'live-iframe' | 'nabd-clinic' | 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
+  previewType: 'live-iframe' | 'protected-portal' | 'nabd-clinic' | 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
   techStack: string[];
   highlights: BilingualText[];
   architecture: ArchitectureLayer[];
@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v6';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v7';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -459,7 +459,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Architectural & Packaging 3D Visualizations', ar: 'تصييرات معمارية وتغليف ثلاثي الأبعاد' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'isometric-farm',
+      linkedFilter: 'fatema-beauty',
     },
     {
       id: 'spline',
@@ -475,7 +475,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Lightweight Real-Time Web 3D Exports', ar: 'تصدير نماذج ثلاثية الأبعاد خفيفة للويب' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'isometric-farm',
+      linkedFilter: 'fatema-beauty',
     },
     {
       id: 'rhinoceros7',
@@ -523,7 +523,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Photorealistic Environmental Lighting', ar: 'إضاءة بيئية واقعية للمشاهد المعمارية' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'spatial-gis',
+      linkedFilter: 'sys-childguardians',
     },
     {
       id: 'qgis',
@@ -555,7 +555,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Multi-Layer Cartographic Reporting', ar: 'إعداد التقارير والخرائط متعددة الطبقات' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'spatial-gis',
+      linkedFilter: 'sys-childguardians',
     },
     {
       id: 'powerbi',
@@ -571,7 +571,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Executive KPI & Impact Visual Reports', ar: 'تقارير مؤشرات الأداء والأثر لصناع القرار' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'spatial-gis',
+      linkedFilter: 'sys-childguardians',
     },
     {
       id: 'microsoft-office',
@@ -619,7 +619,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Bilingual Editorial & Campaign Strategy Assistance', ar: 'صياغة المحتوى الاستراتيجي ثنائي اللغة' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'tayarat-archive',
+      linkedFilter: 'ruwaad-app',
     },
     {
       id: 'antigravity',
@@ -635,7 +635,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Automated Deployment & Design-to-Code Workflows', ar: 'تحويل التصميم مباشرة إلى كود ونشر سحابي' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'car-gps',
+      linkedFilter: 'nabd-clinic',
     },
     {
       id: 'google-adwords',
@@ -651,7 +651,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
         { en: 'Conversion-Focused Campaign Analytics', ar: 'تحليل نتائج الحملات وتحسين الوصول' },
       ],
       linkedSection: 'lab',
-      linkedFilter: 'car-gps',
+      linkedFilter: 'nabd-clinic',
     },
   ],
 
@@ -1201,288 +1201,354 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
     },
     {
-      id: 'car-gps',
+      id: 'childguardians-ngo',
       index: '03',
       title: {
-        en: 'Car GPS Companion & Telemetry HUD',
-        ar: 'تطبيق رفيق السيارة وتتبع GPS الذكي',
+        en: 'Child Guardians — Humanitarian NGO Portal',
+        ar: 'حُرّاس الطفولة — الموقع الرسمي للمنظمة',
       },
       tagline: {
-        en: 'Real-time vehicle route telemetry, geofence alerts, and trip analytics on Vercel + Supabase.',
-        ar: 'تتبع لحظي لمسارات المركبة، تنبيهات النطاق الجغرافي، وتحليلات الرحلات عبر Vercel و Supabase.',
+        en: 'Official humanitarian web platform advocating for children’s rights, protection programs, impact reporting, and donor engagement.',
+        ar: 'البوابة الرسمية لمنظمة حُرّاس الطفولة لعرض برامج حماية الطفل، تقارير الأثر الإنساني، حملات المناصرة، والتواصل مع الشركاء.',
       },
       status: 'LIVE',
-      urlDisplay: 'telemetry.car-companion.app',
-      liveUrl: 'https://vercel.com/',
-      githubUrl: 'https://github.com/',
-      previewType: 'car-gps',
-      techStack: ['React', 'TypeScript', 'Supabase PostGIS', 'Vercel Edge', 'QGIS Layers'],
+      urlDisplay: 'childguardians.ngo',
+      liveUrl: 'https://childguardians.ngo',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['Web Platform', 'Responsive UI', 'NGO Advocacy', 'Bilingual Content'],
       highlights: [
         {
-          en: 'Live PostGIS coordinate streaming with sub-second geofence state transitions',
-          ar: 'بث إحداثيات PostGIS لحظياً مع تنبيهات نطاق جغرافي فورية',
+          en: 'Clear humanitarian storytelling showcasing child protection programs & field impact',
+          ar: 'عرض بصري إنساني واضح لبرامج حماية الطفولة والأثر الميداني للمنظمة',
         },
         {
-          en: 'Dark-cockpit night-vision amber HUD engineered for zero windshield glare',
-          ar: 'واجهة ليلية كهرمانية مصممة لتقليل إجهاد العين أثناء القيادة',
+          en: 'Structured donor, partner, and community outreach pathways',
+          ar: 'مسارات منظمة للتواصل مع المانحين والشركاء والجمهور الدولي',
         },
         {
-          en: 'Exportable GPX/GeoJSON trip logs compatible directly with QGIS analysis',
-          ar: 'تصدير سجلات الرحلات بصيغ GPX و GeoJSON المتوافقة مع QGIS',
+          en: 'Optimized responsive performance across desktop and mobile devices',
+          ar: 'أداء متجاوب وسريع عبر جميع شاشات الحاسوب والهواتف الذكية',
         },
       ],
       architecture: [
         {
           id: 'fe',
-          stage: { en: 'Frontend HUD', ar: 'واجهة المستخدم' },
-          tech: 'React + Framer Motion',
+          stage: { en: 'NGO Frontend', ar: 'الواجهة الرئيسية' },
+          tech: 'Responsive Web UI',
           detail: {
-            en: 'Responsive cockpit telemetry interface with vector route replay and interactive waypoints.',
-            ar: 'واجهة قيادة متجاوبة مع إعادة عرض المسار ونقاط التوقف التفاعلية.',
+            en: 'Clean visual hierarchy built for humanitarian credibility and readability.',
+            ar: 'تسلسل بصري واضح مصمم لتعزيز الثقة وسهولة تصفح البرامج الإنسانية.',
           },
         },
         {
-          id: 'auth',
-          stage: { en: 'Auth & API', ar: 'المصادقة والربط' },
-          tech: 'Supabase Auth + RLS',
+          id: 'content',
+          stage: { en: 'Programs & Media', ar: 'البرامج والإعلام' },
+          tech: 'Dynamic Publishing',
           detail: {
-            en: 'Row-level security isolating each driver’s telemetry history and geofence rules.',
-            ar: 'حماية على مستوى الصفوف تضمن خصوصية بيانات كل سائق ومساراته.',
+            en: 'Organized sections for field campaigns, reports, and advocacy updates.',
+            ar: 'أقسام منظمة للحملات الميدانية والتقارير الدورية وأخبار المناصرة.',
           },
         },
         {
-          id: 'db',
-          stage: { en: 'Spatial DB', ar: 'قاعدة البيانات' },
-          tech: 'PostgreSQL + PostGIS',
+          id: 'trust',
+          stage: { en: 'Partner Access', ar: 'بوابة الشركاء' },
+          tech: 'HTTPS + SEO',
           detail: {
-            en: 'Indexed geospatial trip tables with realtime WebSocket subscriptions.',
-            ar: 'جداول جغرافية مفهرسة مع اشتراكات لحظية عبر WebSocket.',
+            en: 'Search-indexed NGO presence supporting global humanitarian visibility.',
+            ar: 'حضور رقمي موثّق ومهيأ لمحركات البحث لدعم الشراكات الدولية.',
           },
         },
         {
           id: 'edge',
-          stage: { en: 'Edge Hosting', ar: 'الاستضافة الطرفية' },
-          tech: 'Vercel Global Edge',
+          stage: { en: 'Production Host', ar: 'الاستضافة' },
+          tech: 'childguardians.ngo',
           detail: {
-            en: 'Instant CI/CD deployments from GitHub with zero-downtime rollbacks.',
-            ar: 'نشر فوري ومستمر من GitHub بأعلى سرعة استجابة عالمياً.',
+            en: 'Always-on live deployment serving global visitors and stakeholders.',
+            ar: 'استضافة مستقرة تعمل على مدار الساعة لخدمة الزوار والشركاء.',
           },
         },
       ],
-      clientLogoId: 'horizon-auto',
     },
     {
-      id: 'isometric-farm',
+      id: 'sys-childguardians',
       index: '04',
       title: {
-        en: 'Golden Harvest — Isometric Farm Lab',
-        ar: 'الحصاد الذهبي — مختبر المزرعة الأيزومترية',
+        en: 'Child Guardians — Encrypted Case & Safeguarding System',
+        ar: 'حُرّاس الطفولة — المنصة الموحّدة لإدارة الحالات والصون',
       },
       tagline: {
-        en: 'Interactive isometric tile placement canvas and Blender-to-Web game asset pipeline.',
-        ar: 'لوحة بناء أيزومترية تفاعلية وخط إنتاج أصول ألعاب من Blender إلى الويب.',
-      },
-      status: 'PROTOTYPE',
-      urlDisplay: 'play.golden-harvest.lab',
-      liveUrl: 'https://vercel.com/',
-      githubUrl: 'https://github.com/',
-      previewType: 'isometric-farm',
-      techStack: ['HTML5 Canvas', 'React', 'Blender Pipeline', 'TypeScript', 'Tailwind'],
-      highlights: [
-        {
-          en: 'Click any tile on the live isometric diamond grid to inspect, plant, or upgrade structures',
-          ar: 'انقر على أي بلاطة أيزومترية لمعاينة المحاصيل أو تطوير المباني مباشرة',
-        },
-        {
-          en: 'Automated sprite-sheet metadata pipeline uniting Blender renders with web hit-testing',
-          ar: 'نظام أتمتة يربط تصيير Blender بدقة التفاعل على شبكة الويب',
-        },
-        {
-          en: '60fps GPU-composited tile elevation and resource yield economy simulator',
-          ar: 'محاكي اقتصاد موارد وحركة سلسة بسرعة 60 إطاراً في الثانية',
-        },
-      ],
-      architecture: [
-        {
-          id: 'fe',
-          stage: { en: 'Isometric Engine', ar: 'محرك الشبكة' },
-          tech: 'React + Isometric Grid',
-          detail: {
-            en: 'Mathematical screen-to-tile diamond projection with instant hover elevation.',
-            ar: 'إسقاط رياضي دقيق للشبكة الماسية مع استجابة فورية للتحويم والنقر.',
-          },
-        },
-        {
-          id: 'art',
-          stage: { en: '3D Asset Bake', ar: 'تجهيز الأصول' },
-          tech: 'Blender + Magnific AI',
-          detail: {
-            en: 'Consistent 30° orthographic lighting passes exported to crisp transparent sprites.',
-            ar: 'تصيير متسق بزاوية 30 درجة وإضاءة دافئة موحدة لجميع المباني.',
-          },
-        },
-        {
-          id: 'state',
-          stage: { en: 'Economy State', ar: 'منطق الموارد' },
-          tech: 'TypeScript Store',
-          detail: {
-            en: 'Deterministic harvest timers, gold yields, and tile adjacency bonuses.',
-            ar: 'حسابات دقيقة لأوقات الحصاد والمكافآت والذهب المكتسب.',
-          },
-        },
-        {
-          id: 'edge',
-          stage: { en: 'Web Delivery', ar: 'النشر السحابي' },
-          tech: 'Vercel + Static CDN',
-          detail: {
-            en: 'Zero-install browser playability optimized for desktop and touch tablets.',
-            ar: 'تجربة لعب فورية عبر المتصفح دون تثبيت على الحاسوب والأجهزة اللوحية.',
-          },
-        },
-      ],
-      clientLogoId: 'anatolia-play',
-    },
-    {
-      id: 'tayarat-archive',
-      index: '05',
-      title: {
-        en: 'Tayarat Waraq Digital Archive',
-        ar: 'الأرشيف الرقمي لمجلة طيارات ورق',
-      },
-      tagline: {
-        en: 'Interactive 106-issue magazine vault with Zakzouk puzzle previewer and search index.',
-        ar: 'خزنة رقمية تفاعلية لـ 106 أعداد مع مستعرض ألغاز زقزوق وفهرس بحث فوري.',
+        en: 'Enterprise unified case management and encrypted safeguarding platform engineered for child protection teams.',
+        ar: 'النظام المؤسسي الموحّد لإدارة حالات حماية الطفولة ووحدة الصون المشفّرة — مصمم لفرق العمل الإنساني بأعلى معايير الأمان.',
       },
       status: 'LIVE',
-      urlDisplay: 'archive.tayaratwaraq.com',
-      liveUrl: 'https://vercel.com/',
-      githubUrl: 'https://github.com/',
-      previewType: 'tayarat-archive',
-      techStack: ['React', 'Supabase Storage', 'Tailwind CSS', 'Google AI Studio'],
+      urlDisplay: 'sys.childguardians.ngo',
+      liveUrl: 'https://sys.childguardians.ngo',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'protected-portal',
+      techStack: ['Encrypted SaaS', 'Case Management', 'Safeguarding', 'X-Frame Security'],
       highlights: [
         {
-          en: 'Catalogs all 105 heritage 2014 issues alongside the newly relaunched Issue 106',
-          ar: 'أرشفة كاملة لـ 105 أعداد من عام 2014 إلى جانب العدد 106 الجديد',
+          en: 'Unified institutional case management for child protection & encrypted safeguarding unit',
+          ar: 'إدارة موحّدة لحالات حماية الطفولة ووحدة الصون المشفّرة للمؤسسة',
         },
         {
-          en: 'Built-in interactive mini puzzle mode featuring Zakzouk’s signature word challenges',
-          ar: 'وضع ألغاز تفاعلي مدمج يضم تحديات شخصية زقزوق المحبوبة',
+          en: 'Hardened browser security headers (X-Frame-Options: DENY) preventing clickjacking',
+          ar: 'حماية أمنية مشددة على مستوى المتصفح لمنع التضمين غير المصرح وحماية البيانات الحساسة',
         },
         {
-          en: 'Bilingual RTL/LTR typography reader engineered for print-like comfort on screens',
-          ar: 'قارئ مريح ثنائي اللغة يحاكي دفء الورق المطبوع على الشاشات',
+          en: 'Role-based workflows built for field officers, supervisors, and safeguarding leads',
+          ar: 'مسارات عمل مقسّمة حسب الصلاحيات للفرق الميدانية والمشرفين ومسؤولي الصون',
         },
       ],
       architecture: [
         {
           id: 'fe',
-          stage: { en: 'Editorial Reader', ar: 'قارئ المجلة' },
-          tech: 'React + RTL Typography',
+          stage: { en: 'Secure Portal', ar: 'بوابة مشفرة' },
+          tech: 'Protected Web App',
           detail: {
-            en: 'Smooth spread inspector with issue filtering and Zakzouk puzzle drawer.',
-            ar: 'مستعرض صفحات سلس مع تصفية الأعداد ودرج ألغاز تفاعلي.',
+            en: 'Authenticated institutional portal with strict anti-framing security policies.',
+            ar: 'بوابة مؤسسية محمية بسياسات أمان صارمة لحماية بيانات المستفيدين.',
           },
         },
         {
           id: 'auth',
-          stage: { en: 'Subscriber Gate', ar: 'إدارة القراء' },
-          tech: 'Supabase Auth',
+          stage: { en: 'Safeguarding RBAC', ar: 'صلاحيات الصون' },
+          tech: 'Encrypted Access',
           detail: {
-            en: 'Collector pass access for Issue 106 high-res PDF and bonus puzzles.',
-            ar: 'صلاحيات للمقتنين لتحميل النسخ عالية الدقة والألغاز الإضافية.',
+            en: 'Granular role isolation for sensitive child protection case records.',
+            ar: 'عزل دقيق للصلاحيات والوصول لملفات الحالات الحساسة.',
           },
         },
         {
           id: 'db',
-          stage: { en: 'Issue Catalog', ar: 'فهرس الأعداد' },
-          tech: 'PostgreSQL Full-Text',
+          stage: { en: 'Case Engine', ar: 'محرك الحالات' },
+          tech: 'Structured Case DB',
           detail: {
-            en: 'Instant Arabic & English search across titles, puzzle types, and release years.',
-            ar: 'بحث فوري بالعربية والإنجليزية عبر العناوين والسنوات.',
+            en: 'End-to-end intake, referral, follow-up, and safeguarding audit logs.',
+            ar: 'تسجيل الحالات والإحالات والمتابعة وسجلات التدقيق الموثّقة.',
           },
         },
         {
           id: 'edge',
-          stage: { en: 'Asset CDN', ar: 'توزيع الصفحات' },
-          tech: 'Vercel + Edge Cache',
+          stage: { en: 'Production', ar: 'النشر الآمن' },
+          tech: 'sys.childguardians.ngo',
           detail: {
-            en: 'Cached cover thumbnails and progressive spread loading.',
-            ar: 'تخزين مؤقت سريع للأغلفة وتحميل تدريجي للصفحات.',
+            en: 'Dedicated subdomain with enforced TLS and X-Frame-Options: DENY.',
+            ar: 'نطاق فرعي مخصص مع تشفير TLS وحماية كاملة ضد التضمين.',
           },
         },
       ],
-      clientLogoId: 'tayarat',
     },
     {
-      id: 'spatial-gis',
-      index: '06',
+      id: 'va-healthservices',
+      index: '05',
       title: {
-        en: 'Spatial Cartography & Layer Inspector',
-        ar: 'مختبر الخرائط المكانية وطبقات الارتفاع',
+        en: 'Virginia HealthCare Services',
+        ar: 'فيرجينيا للرعاية الصحية — Virginia HealthCare',
       },
       tagline: {
-        en: 'Browser-based QGIS layer composer for toggling elevation contours, hydrography, and print crops.',
-        ar: 'أداة متصفح لمعاينة طبقات QGIS وتبديل خطوط الكونتور والمسطحات المائية وإطارات الطباعة.',
+        en: 'Home health care web platform in Northern Virginia showcasing skilled nursing, therapy, aide services, and specialty care programs.',
+        ar: 'منصة خدمات الرعاية الصحية المنزلية في شمال فيرجينيا: التمريض المختص، العلاج الطبيعي، خدمات المساعدة الطبية، وبرامج الرعاية التخصصية.',
       },
-      status: 'CONCEPT',
-      urlDisplay: 'gis.atlas-studio.dev',
-      liveUrl: 'https://vercel.com/',
-      githubUrl: 'https://github.com/',
-      previewType: 'spatial-gis',
-      techStack: ['QGIS', 'GeoJSON', 'React', 'SVG Cartography', 'Google Antigravity'],
+      status: 'LIVE',
+      urlDisplay: 'va-healthservices.com',
+      liveUrl: 'https://va-healthservices.com/',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['Healthcare Web', 'Responsive UI', 'UX Architecture', 'SEO Optimized'],
       highlights: [
         {
-          en: 'Toggle real-time topography, bathymetry, and transit vector overlays inside the preview',
-          ar: 'تبديل فوري لطبقات التضاريس والأعماق البحرية والشبكات الحضرية',
+          en: 'Clear, accessible service directory for skilled nursing, therapy, and home aide care',
+          ar: 'دليل خدمات واضح وسهل الوصول للتمريض المختص والعلاج والرعاية المنزلية',
         },
         {
-          en: 'Calculates live print DPI scale bars and A1/A2/50×70cm crop margins',
-          ar: 'حساب مباشر لمقياس الرسم ودقة الطباعة لمقاسات الملصقات الفنية',
+          en: 'Trust-centered healthcare branding tailored for patients and families in Northern Virginia',
+          ar: 'هوية رقمية طبية تبعث على الثقة مصممة للمرضى والعائلات في شمال فيرجينيا',
         },
         {
-          en: 'Bridges desktop QGIS workflows with client-friendly browser proofing',
-          ar: 'جسر عملي بين QGIS المكتبي ومراجعة العملاء الفورية عبر المتصفح',
+          en: 'Streamlined patient inquiry and care-program navigation across all devices',
+          ar: 'تنقل سلس بين برامج الرعاية واستفسارات المرضى عبر الهاتف والكمبيوتر',
         },
       ],
       architecture: [
         {
           id: 'fe',
-          stage: { en: 'Vector Canvas', ar: 'لوحة الخرائط' },
-          tech: 'React + SVG Layers',
+          stage: { en: 'Healthcare UI', ar: 'واجهة الرعاية' },
+          tech: 'Accessible Web UI',
           detail: {
-            en: 'Razor-sharp vector layer blending with instant toggle controls.',
-            ar: 'دمج طبقات فيكتور فائقة الوضوح مع أزرار تبديل فورية.',
+            en: 'High-contrast, calm typography and layout built for patients and caregivers.',
+            ar: 'تصميم هادئ وعالي الوضوح مريح للمرضى ومقدمي الرعاية.',
           },
         },
         {
-          id: 'gis',
-          stage: { en: 'GIS Prep', ar: 'معالجة البيانات' },
-          tech: 'QGIS + GDAL',
+          id: 'services',
+          stage: { en: 'Care Programs', ar: 'برامج الرعاية' },
+          tech: 'Structured Content',
           detail: {
-            en: 'Simplifies raw DEM contours and coastline shapefiles for crisp web rendering.',
-            ar: 'تبسيط بيانات الارتفاع والسواحل لضمان سرعة العرض على الويب.',
+            en: 'Dedicated service architecture for nursing, therapy, and specialty programs.',
+            ar: 'هيكلة واضحة لبرامج التمريض والعلاج والرعاية التخصصية.',
           },
         },
         {
-          id: 'db',
-          stage: { en: 'Preset Store', ar: 'حفظ الإعدادات' },
-          tech: 'Supabase JSONB',
+          id: 'seo',
+          stage: { en: 'Local Discovery', ar: 'الظهور المحلي' },
+          tech: 'Healthcare SEO',
           detail: {
-            en: 'Stores custom client color themes, bounding boxes, and print annotations.',
-            ar: 'حفظ ألوان العملاء وإحداثيات القص والملاحظات الفنية.',
+            en: 'Optimized metadata and structure for Northern Virginia home health search.',
+            ar: 'تهيئة دقيقة لمحركات البحث للوصول للمرضى في شمال فيرجينيا.',
           },
         },
         {
           id: 'edge',
-          stage: { en: 'Client Proofing', ar: 'مراجعة العميل' },
-          tech: 'Vercel Preview Links',
+          stage: { en: 'Live Hosting', ar: 'الاستضافة الحية' },
+          tech: 'va-healthservices.com',
           detail: {
-            en: 'Shareable proof URLs before committing to fine-art giclée printing.',
-            ar: 'روابط مراجعة تفاعلية قبل اعتماد الطباعة الفنية النهائية.',
+            en: 'Reliable HTTPS production hosting with fast page loads.',
+            ar: 'استضافة موثوقة وسريعة عبر va-healthservices.com.',
           },
         },
       ],
-      clientLogoId: 'atlas-geo',
+    },
+    {
+      id: 'fatema-beauty',
+      index: '06',
+      title: {
+        en: 'Fatema Beauty — Skin Care Center',
+        ar: 'فاطمة بيوتي (Fatema Beauty) — مركز العناية بالبشرة',
+      },
+      tagline: {
+        en: 'Editorial beauty & skin care center web experience featuring treatments, brand elegance, and seamless client booking journeys.',
+        ar: 'منصة رقمية فاخرة لمركز فاطمة بيوتي للعناية بالبشرة تعرض الجلسات والعلاجات بأسلوب بصري أنيق وتجربة حجز سلسة.',
+      },
+      status: 'LIVE',
+      urlDisplay: 'www.fatema.beauty',
+      liveUrl: 'https://www.fatema.beauty',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['Brand Web Design', 'React', 'Mobile-First UX', 'Vercel'],
+      highlights: [
+        {
+          en: 'Refined luxury aesthetic uniting editorial typography with skincare photography',
+          ar: 'هوية رقمية فاخرة تجمع بين الأناقة التحريرية وعرض خدمات العناية بالبشرة',
+        },
+        {
+          en: 'Mobile-first experience designed for effortless treatment browsing & booking',
+          ar: 'تجربة مخصصة للهواتف لتصفح الجلسات التجميلية وحجز المواعيد بسهولة',
+        },
+        {
+          en: 'Fast cloud deployment with crisp responsive layouts on every screen',
+          ar: 'أداء سريع وتصميم متجاوب فائق الدقة على جميع الأجهزة',
+        },
+      ],
+      architecture: [
+        {
+          id: 'fe',
+          stage: { en: 'Luxury UI', ar: 'واجهة فاخرة' },
+          tech: 'Modern Web + Motion',
+          detail: {
+            en: 'Polished skincare center presentation with smooth transitions and clean cards.',
+            ar: 'عرض راقٍ لخدمات المركز مع انتقالات ناعمة وبطاقات منظمة.',
+          },
+        },
+        {
+          id: 'brand',
+          stage: { en: 'Visual Identity', ar: 'الهوية البصرية' },
+          tech: 'Art Direction',
+          detail: {
+            en: 'Cohesive digital translation of the Fatema Beauty brand identity.',
+            ar: 'ترجمة رقمية متناسقة لهوية فاطمة بيوتي البصرية.',
+          },
+        },
+        {
+          id: 'ux',
+          stage: { en: 'Client Flow', ar: 'رحلة العميلة' },
+          tech: 'Mobile-First Booking',
+          detail: {
+            en: 'Direct paths from treatment discovery to center contact and booking.',
+            ar: 'مسارات مباشرة من استكشاف الخدمات حتى التواصل والحجز.',
+          },
+        },
+        {
+          id: 'edge',
+          stage: { en: 'Edge Hosting', ar: 'الاستضافة' },
+          tech: 'www.fatema.beauty',
+          detail: {
+            en: 'Global CDN delivery ensuring instant loading for media-rich beauty pages.',
+            ar: 'توزيع سريع عبر CDN لضمان تحميل فوري للصور والصفحات.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'shaghalat-banat',
+      index: '07',
+      title: {
+        en: 'Shaghalat Banat — Women’s Fashion E-Commerce',
+        ar: 'شغلات بنات — متجر إلكتروني للأزياء والعطور',
+      },
+      tagline: {
+        en: 'Complete Arabic women’s e-commerce storefront for abayas, perfumes, lingerie, pajamas, and accessories.',
+        ar: 'متجر إلكتروني عربي متكامل يجمع كل ما تحبه البنات في مكان واحد: لانجري، عبايات، عطور، بيجامات، وإكسسوارات بتجربة تسوق عصرية.',
+      },
+      status: 'LIVE',
+      urlDisplay: 'www.shaghalat-banat.com',
+      liveUrl: 'https://www.shaghalat-banat.com',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['E-Commerce', 'Arabic RTL Store', 'Product Catalog', 'Vercel'],
+      highlights: [
+        {
+          en: 'Multi-category fashion & lifestyle catalog (abayas, perfumes, pajamas, accessories)',
+          ar: 'كتالوج متعدد الفئات للأزياء والعبايات والعطور والبيجامات والإكسسوارات',
+        },
+        {
+          en: 'Native Arabic RTL shopping experience built for fast mobile browsing and checkout',
+          ar: 'تجربة تسوق عربية RTL سلسة وسريعة مصممة خصيصاً للهواتف الذكية',
+        },
+        {
+          en: 'Clean visual merchandising showcasing product collections with high conversion clarity',
+          ar: 'عرض بصري جذاب للمنتجات والتصنيفات يسهّل التصفح والشراء',
+        },
+      ],
+      architecture: [
+        {
+          id: 'fe',
+          stage: { en: 'Storefront UI', ar: 'واجهة المتجر' },
+          tech: 'RTL E-Commerce UI',
+          detail: {
+            en: 'Responsive Arabic storefront with intuitive category browsing and product cards.',
+            ar: 'واجهة متجر عربية متجاوبة لتصفح التصنيفات والمنتجات بسهولة.',
+          },
+        },
+        {
+          id: 'catalog',
+          stage: { en: 'Catalog System', ar: 'إدارة المنتجات' },
+          tech: 'Dynamic Inventory',
+          detail: {
+            en: 'Structured collections across fashion, fragrances, and accessories.',
+            ar: 'تنظيم مرن للمجموعات والتصنيفات والمنتجات.',
+          },
+        },
+        {
+          id: 'cart',
+          stage: { en: 'Shopping Flow', ar: 'تجربة الشراء' },
+          tech: 'Fast Checkout UX',
+          detail: {
+            en: 'Mobile-friendly cart and ordering journey with minimal friction.',
+            ar: 'سلة تسوق ومسار طلب مبسط ومريح لمستخدمي الهاتف.',
+          },
+        },
+        {
+          id: 'edge',
+          stage: { en: 'Cloud Store', ar: 'النشر السحابي' },
+          tech: 'www.shaghalat-banat.com',
+          detail: {
+            en: 'Fast production hosting with global edge caching.',
+            ar: 'استضافة سحابية سريعة ومستقرة على مدار الساعة.',
+          },
+        },
+      ],
     },
   ],
 

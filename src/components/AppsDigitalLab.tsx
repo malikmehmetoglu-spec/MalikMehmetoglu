@@ -18,6 +18,7 @@ import {
   CreditCard,
   RotateCw,
   Loader2,
+  Lock,
 } from 'lucide-react';
 import { DigitalLabApp, Locale, UI_STRINGS } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
@@ -94,6 +95,46 @@ function LiveWebsitePreview({
           className="w-full h-full border-0 bg-white"
         />
       )}
+    </div>
+  );
+}
+
+function ProtectedPortalPreview({
+  app,
+  locale,
+}: {
+  app: DigitalLabApp;
+  locale: Locale;
+}) {
+  return (
+    <div className="w-full h-full bg-gradient-to-br from-[#0A0603] via-[#130B06] to-[#1D1008] text-[#FDF6EC] p-6 sm:p-8 flex flex-col items-center justify-center text-center gap-4">
+      <div className="w-14 h-14 rounded-2xl bg-[#F59E0B]/15 border border-[#FFD166]/40 flex items-center justify-center shadow-[0_0_30px_rgba(245,158,11,0.2)]">
+        <Lock className="w-6 h-6 text-[#FFD166]" />
+      </div>
+
+      <div className="space-y-1.5 max-w-[44ch]">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#25D366]/12 border border-[#25D366]/40 text-[#25D366] font-mono-tech text-[10px]">
+          <span>X-FRAME-OPTIONS: DENY · ENCRYPTED PORTAL</span>
+        </div>
+        <h4 className="font-display font-bold text-lg sm:text-xl text-[#FDF6EC] pt-1">
+          {app.title[locale]}
+        </h4>
+        <p className="text-xs sm:text-sm text-[#C8B6A0] leading-relaxed">
+          {locale === 'en'
+            ? 'This production system enforces strict anti-embedding security headers to protect sensitive safeguarding & case management data. Open it directly in a secure browser tab.'
+            : 'تفرض هذه المنصة سياسة أمان مشددة تمنع التضمين داخل الإطارات (X-Frame-Options: DENY) لحماية بيانات الحالات والصون المشفّرة. يمكنك فتحها مباشرة في نافذة مستقلة.'}
+        </p>
+      </div>
+
+      <a
+        href={app.liveUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold text-[#080503] bg-gradient-to-r from-[#FF9100] via-[#F59E0B] to-[#FFD166] shadow-[0_0_24px_rgba(245,158,11,0.35)] hover:brightness-110 transition-all"
+      >
+        <span>{locale === 'en' ? `Open ${app.urlDisplay}` : `فتح المنصة (${app.urlDisplay})`}</span>
+        <ExternalLink className="w-3.5 h-3.5" />
+      </a>
     </div>
   );
 }
@@ -820,6 +861,9 @@ export function AppsDigitalLab({
                         locale={locale}
                         reloadKey={iframeReloadKey}
                       />
+                    )}
+                    {activeApp.previewType === 'protected-portal' && (
+                      <ProtectedPortalPreview app={activeApp} locale={locale} />
                     )}
                     {activeApp.previewType === 'nabd-clinic' && (
                       <NabdClinicLivePreview locale={locale} />
