@@ -2,7 +2,6 @@ import { useCallback, useEffect, useState } from 'react';
 import { MessageCircle, Sparkles, Settings, Printer } from 'lucide-react';
 import {
   AwardItem,
-  ClientLogo,
   DesignProject,
   Locale,
   PortfolioData,
@@ -21,7 +20,6 @@ import { DesignExhibition } from './components/DesignExhibition';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { AppsDigitalLab } from './components/AppsDigitalLab';
 import { ExperienceTimeline } from './components/ExperienceTimeline';
-import { ClientLogoMarquee } from './components/ClientLogoMarquee';
 import { CredentialsVault } from './components/CredentialsVault';
 import { PortalsAndContact } from './components/PortalsAndContact';
 import { CommandPalette } from './components/CommandPalette';
@@ -171,32 +169,6 @@ export default function App() {
     [data.designProjects, scrollToSection]
   );
 
-  const handleSelectClientLogo = useCallback(
-    (logo: ClientLogo) => {
-      if (logo.targetSection === 'design') {
-        setHighlightedClientId(logo.id);
-        setDesignFilter(logo.filterKey ?? 'All');
-        scrollToSection('design');
-        showToast(
-          locale === 'en'
-            ? `Showing work crafted for ${logo.name}`
-            : `عرض الأعمال المنفذة لـ ${logo.name}`
-        );
-      } else if (logo.targetSection === 'lab') {
-        if (logo.filterKey) setSelectedLabAppId(logo.filterKey);
-        scrollToSection('lab');
-        showToast(
-          locale === 'en'
-            ? `Opened Digital Lab collaboration with ${logo.name}`
-            : `عرض مشروع المختبر مع ${logo.name}`
-        );
-      } else {
-        scrollToSection('journey');
-      }
-    },
-    [locale, scrollToSection, showToast]
-  );
-
   const handleJumpToAwardProject = useCallback(
     (award: AwardItem) => {
       if (award.winningProjectSection === 'design') {
@@ -305,17 +277,10 @@ export default function App() {
           onSelectAppId={setSelectedLabAppId}
         />
 
-        {/* Section 10: Work History & Organizations — Living Scroll Thread */}
+        {/* Section 10: Work History & Organizations */}
         <ExperienceTimeline experiences={data.experiences} locale={locale} />
 
-        {/* Section 11: Organizations & Client Logos Wall — Velocity Marquee */}
-        <ClientLogoMarquee
-          logos={data.clientLogos}
-          locale={locale}
-          onSelectClientLogo={handleSelectClientLogo}
-        />
-
-        {/* Section 12: Certificates Vault & Awards Hall of Recognition */}
+        {/* Section 11: Certificates Vault & Awards Hall of Recognition */}
         <CredentialsVault
           certificates={data.certificates}
           awards={data.awards}

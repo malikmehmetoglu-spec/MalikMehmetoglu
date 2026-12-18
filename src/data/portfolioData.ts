@@ -2413,9 +2413,9 @@ export const UI_STRINGS = {
     },
     logosKicker: { en: '07. Collaborations & Trust', ar: '07. الشركاء والمؤسسات' },
     logosTitle: { en: 'Organizations & Brands Crafted With', ar: 'مؤسسات وعلامات تشرفت بالعمل معها' },
-    credentialsKicker: { en: '08. Vault & Recognition', ar: '08. خزنة الشهادات والجوائز' },
+    credentialsKicker: { en: '07. Vault & Recognition', ar: '07. خزنة الشهادات والجوائز' },
     credentialsTitle: { en: 'Certificates Vault & Awards Hall', ar: 'الشهادات المعتمدة وقاعة الجوائز' },
-    portalsKicker: { en: '09. Storefront, Portfolio & Direct Line', ar: '09. المتجر التجاري والتواصل المباشر' },
+    portalsKicker: { en: '08. Storefront, Portfolio & Direct Line', ar: '08. المتجر التجاري والتواصل المباشر' },
     portalsTitle: { en: 'Acquire Assets, Inspect Work, or Start a Brief', ar: 'اقتنِ الأصول، تصفح الأعمال، أو ابدأ مشروعك' },
   },
 } as const;
