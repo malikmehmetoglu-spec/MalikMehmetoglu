@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
   Monitor,
@@ -19,6 +19,10 @@ import {
   RotateCw,
   Loader2,
   Lock,
+  ChevronUp,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import { DigitalLabApp, Locale, UI_STRINGS } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
@@ -652,6 +656,7 @@ export function AppsDigitalLab({
   const [device, setDevice] = useState<DeviceFrame>('desktop');
   const [iframeReloadKey, setIframeReloadKey] = useState(0);
   const [hoveredLayerId, setHoveredLayerId] = useState<string | null>(null);
+  const itemRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     if (selectedAppId && apps.some((a) => a.id === selectedAppId)) {
@@ -665,11 +670,30 @@ export function AppsDigitalLab({
   const activeLayer =
     activeApp.architecture.find((l) => l.id === hoveredLayerId) ?? activeApp.architecture[0];
 
+  const activeIndex = Math.max(
+    0,
+    apps.findIndex((a) => a.id === activeApp.id)
+  );
+
   const handleSelect = (id: string) => {
     soundEngine.playClick();
     setInternalId(id);
     setHoveredLayerId(null);
     onSelectAppId?.(id);
+  };
+
+  const handleStep = (delta: -1 | 1) => {
+    if (apps.length <= 1) return;
+    const nextIdx = (activeIndex + delta + apps.length) % apps.length;
+    const nextApp = apps[nextIdx];
+    if (nextApp) {
+      handleSelect(nextApp.id);
+      itemRefs.current[nextApp.id]?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest',
+        inline: 'nearest',
+      });
+    }
   };
 
   const frameWidthClass =
@@ -740,55 +764,105 @@ export function AppsDigitalLab({
         </div>
       </div>
 
-      {/* Main Split: Left Vertical Command Manifest Rail + Right Morphing Device Stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        {/* Left Rail: Developer Command Manifest */}
-        <div className="lg:col-span-4 space-y-2.5">
-          {apps.map((app) => {
-            const selected = app.id === activeApp.id;
-            return (
+      {/* Main Split: Scrollable Project Rail (Vertical on Desktop, Horizontal Slider on Mobile) + Sticky Live Device Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
+        {/* Left Rail: Dynamic Scrollable Project Slider */}
+        <div className="lg:col-span-4 flex flex-col gap-3">
+          {/* Compact Rail Header with Counter + Prev/Next Quick Switcher */}
+          <div className="flex items-center justify-between gap-2 px-1">
+            <div className="flex items-center gap-2 font-mono-tech text-xs">
+              <span className="text-[#FFD166] font-bold">
+                {String(activeIndex + 1).padStart(2, '0')}
+              </span>
+              <span className="text-[#8C7761]">/</span>
+              <span className="text-[#8C7761]">{String(apps.length).padStart(2, '0')}</span>
+              <span className="text-[11px] text-[#C8B6A0] ms-1">
+                {locale === 'en' ? 'Live Projects' : 'مشاريع حية'}
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1.5">
               <button
-                key={app.id}
                 type="button"
-                onClick={() => handleSelect(app.id)}
-                onMouseEnter={() => soundEngine.playHover()}
-                data-cursor="OPEN"
-                className={`w-full text-start rounded-2xl p-4 transition-all cursor-pointer ${
-                  selected
-                    ? 'amber-glass-strong border-[#FFD166]/60 shadow-[0_14px_40px_rgba(245,158,11,0.14)]'
-                    : 'amber-glass hover:border-[#FFB347]/35'
-                }`}
+                onClick={() => handleStep(-1)}
+                aria-label={locale === 'en' ? 'Previous project' : 'المشروع السابق'}
+                className="p-1.5 rounded-lg amber-glass text-[#C8B6A0] hover:text-[#FFD166] hover:border-[#FFD166]/50 transition-colors cursor-pointer"
               >
-                <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
-                  <span className={selected ? 'text-[#FFD166] font-bold' : 'text-[#8C7761]'}>
-                    {app.index}
-                  </span>
-                  <span
-                    className={`text-[10px] tracking-wider ${
-                      app.status === 'LIVE'
-                        ? 'text-[#25D366]'
-                        : app.status === 'PROTOTYPE'
-                          ? 'text-[#FFD166]'
-                          : 'text-[#C8B6A0]'
+                <ChevronUp className="hidden lg:block w-3.5 h-3.5" />
+                <ChevronLeft className="lg:hidden w-3.5 h-3.5" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleStep(1)}
+                aria-label={locale === 'en' ? 'Next project' : 'المشروع التالي'}
+                className="p-1.5 rounded-lg amber-glass text-[#C8B6A0] hover:text-[#FFD166] hover:border-[#FFD166]/50 transition-colors cursor-pointer"
+              >
+                <ChevronDown className="hidden lg:block w-3.5 h-3.5" />
+                <ChevronRight className="lg:hidden w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Independently Scrollable List (Horizontal swipe on mobile, bounded vertical scroll on desktop) */}
+          <div className="relative">
+            <div className="flex lg:flex-col gap-2.5 overflow-x-auto lg:overflow-x-visible lg:overflow-y-auto lg:max-h-[590px] lg:pe-2 snap-x snap-mandatory lg:snap-y pb-2 lg:pb-6 no-scrollbar lg:[scrollbar-width:thin]">
+              {apps.map((app) => {
+                const selected = app.id === activeApp.id;
+                return (
+                  <button
+                    key={app.id}
+                    ref={(el) => {
+                      itemRefs.current[app.id] = el;
+                    }}
+                    type="button"
+                    onClick={() => handleSelect(app.id)}
+                    onMouseEnter={() => soundEngine.playHover()}
+                    data-cursor="OPEN"
+                    className={`min-w-[230px] sm:min-w-[260px] lg:min-w-0 w-auto lg:w-full snap-start text-start rounded-2xl p-3.5 transition-all cursor-pointer shrink-0 ${
+                      selected
+                        ? 'amber-glass-strong border-[#FFD166]/65 shadow-[0_12px_32px_rgba(245,158,11,0.16)]'
+                        : 'amber-glass hover:border-[#FFB347]/35'
                     }`}
                   >
-                    {app.status}
-                  </span>
-                </div>
-                <h3 className="font-display font-bold text-base text-[#FDF6EC] mt-1">
-                  {app.title[locale]}
-                </h3>
-                <p className="text-xs text-[#C8B6A0] mt-1 line-clamp-2">{app.tagline[locale]}</p>
-                <div className="mt-3 font-mono-tech text-[10.5px] text-[#8C7761] truncate">
-                  {app.techStack.slice(0, 3).join(' · ')}
-                </div>
-              </button>
-            );
-          })}
+                    <div className="flex items-center justify-between gap-2 font-mono-tech text-[11px]">
+                      <span className={selected ? 'text-[#FFD166] font-bold' : 'text-[#8C7761]'}>
+                        {app.index}
+                      </span>
+                      <span
+                        className={`text-[10px] tracking-wider ${
+                          app.status === 'LIVE'
+                            ? 'text-[#25D366]'
+                            : app.status === 'PROTOTYPE'
+                              ? 'text-[#FFD166]'
+                              : 'text-[#C8B6A0]'
+                        }`}
+                      >
+                        {app.status}
+                      </span>
+                    </div>
+                    <h3 className="font-display font-bold text-sm sm:text-[15px] text-[#FDF6EC] mt-1 line-clamp-1">
+                      {app.title[locale]}
+                    </h3>
+                    <p className="text-[11px] sm:text-xs text-[#C8B6A0] mt-1 line-clamp-2">
+                      {app.tagline[locale]}
+                    </p>
+                    <div className="mt-2.5 font-mono-tech text-[10px] text-[#8C7761] truncate">
+                      {app.techStack.slice(0, 3).join(' · ')}
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+            {/* Subtle bottom scroll hint fade on desktop */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block pointer-events-none absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#080503] to-transparent"
+            />
+          </div>
         </div>
 
         {/* Right Interactive Device Stage + Architecture Flow Diagram */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-8 lg:sticky lg:top-24 space-y-5">
           {/* Interactive Device Viewport Stage */}
           <div className="amber-glass rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center min-h-[400px]">
             <motion.div
