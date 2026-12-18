@@ -163,7 +163,7 @@ export function QuickScanModal({
               <div className="lg:col-span-7 space-y-6 lg:border-s lg:border-[#FFB347]/15 lg:ps-6">
                 <div className="space-y-3">
                   <h3 className="font-mono-tech text-xs text-[#F59E0B] uppercase">
-                    {locale === 'en' ? 'Experience Timeline' : 'الخبرات العملية'}
+                    {locale === 'en' ? 'Experience & Organizations' : 'الخبرات والمؤسسات'}
                   </h3>
                   <div className="space-y-4">
                     {data.experiences.map((exp) => (
@@ -172,9 +172,6 @@ export function QuickScanModal({
                           <h4 className="font-display font-bold text-sm text-[#FDF6EC]">
                             {exp.role[locale]}
                           </h4>
-                          <span className="font-mono-tech text-[11px] text-[#FFD166]">
-                            {exp.period}
-                          </span>
                         </div>
                         <div className="text-xs text-[#C8B6A0]">
                           {exp.organization[locale]} · {exp.location[locale]}

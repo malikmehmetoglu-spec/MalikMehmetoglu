@@ -212,7 +212,7 @@ function VelocityTrack({
                 {logo.name}
               </div>
               <div className="font-mono-tech text-[10px] text-[#8C7761] whitespace-nowrap">
-                {logo.year} · {logo.category[locale]}
+                {logo.category[locale]}
               </div>
             </div>
           </button>

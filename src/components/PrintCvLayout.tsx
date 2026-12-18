@@ -50,7 +50,6 @@ export function PrintCvLayout({ data, locale }: PrintCvLayoutProps) {
                 <div key={exp.id}>
                   <div className="flex justify-between items-baseline">
                     <strong className="text-xs text-[#110B06]">{exp.role[locale]}</strong>
-                    <span className="font-mono text-[10px] text-[#78614A]">{exp.period}</span>
                   </div>
                   <div className="text-[10.5px] font-semibold text-[#92400E]">
                     {exp.organization[locale]} · {exp.location[locale]}
