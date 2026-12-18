@@ -125,8 +125,8 @@ export function PortalsAndContact({
               </div>
               <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#FDF6EC] leading-tight text-balance">
                 {locale === 'en'
-                  ? 'Acquire My Design Assets on Magnific'
-                  : 'اقتنِ أصول التصميم التجارية على Magnific'}
+                  ? 'Acquire My Design Assets on Freepik'
+                  : 'اقتنِ أصول التصميم التجارية على Freepik'}
               </h3>
               <p className="text-xs sm:text-sm text-[#C8B6A0] leading-relaxed">
                 {data.profile.magnificStats.categories.map((c) => c[locale]).join(' · ')}
@@ -161,7 +161,7 @@ export function PortalsAndContact({
                 className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs font-semibold text-[#080503] bg-gradient-to-r from-[#FF9100] via-[#F59E0B] to-[#FFD166] shadow-[0_0_28px_rgba(245,158,11,0.38)] hover:brightness-110 transition-all whitespace-nowrap"
               >
                 <span>
-                  {locale === 'en' ? 'Visit My Magnific Store' : 'زيارة متجري على Magnific'}
+                  {locale === 'en' ? 'Visit My Freepik Profile' : 'زيارة حسابي على Freepik'}
                 </span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
@@ -170,10 +170,10 @@ export function PortalsAndContact({
                 onClick={() =>
                   onCopyText(
                     data.profile.magnificUrl,
-                    locale === 'en' ? 'Magnific store link copied' : 'تم نسخ رابط متجر Magnific'
+                    locale === 'en' ? 'Freepik profile link copied' : 'تم نسخ رابط Freepik'
                   )
                 }
-                aria-label="Copy Magnific store link"
+                aria-label="Copy Freepik profile link"
                 data-cursor="COPY"
                 className="p-3 rounded-full amber-glass text-[#FDF6EC] hover:border-[#FFD166]/60 cursor-pointer"
               >

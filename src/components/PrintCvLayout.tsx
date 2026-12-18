@@ -33,7 +33,7 @@ export function PrintCvLayout({ data, locale }: PrintCvLayoutProps) {
           <div>{data.profile.location[locale]}</div>
           <div>{data.profile.email}</div>
           <div>WhatsApp: +{data.profile.whatsappNumber}</div>
-          <div>Behance · Magnific · GitHub</div>
+          <div>Behance · Freepik · LinkedIn · GitHub</div>
         </div>
       </div>
 
