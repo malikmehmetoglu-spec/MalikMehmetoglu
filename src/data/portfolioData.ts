@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v5';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v6';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -1131,8 +1131,78 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
     },
     {
-      id: 'car-gps',
+      id: 'ruwaad-app',
       index: '02',
+      title: {
+        en: 'Ruwaad — Training Institutes & LMS Platform',
+        ar: 'رُوّاد (Ruwaad) — نظام إدارة المعاهد والتدريبات',
+      },
+      tagline: {
+        en: 'All-in-one Arabic platform for training institutes: courses, auto-graded exams, live challenges, QR-verified certificates, digital attendance, and trainer dashboards.',
+        ar: 'نظام متكامل لإدارة المعاهد والتدريبات: كورسات، امتحانات تُصحَّح تلقائياً، تحديات حيّة، شهادات موثّقة بـ QR، حضور رقمي، ولوحة تحكم موحّدة للمدرّبين أونلاين وأوفلاين.',
+      },
+      status: 'LIVE',
+      urlDisplay: 'www.ruwaad.app',
+      liveUrl: 'https://www.ruwaad.app',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['React', 'Next.js', 'Supabase', 'QR Verification', 'Vercel Edge'],
+      highlights: [
+        {
+          en: 'Courses, auto-graded exams, and live interactive challenges for online & offline training',
+          ar: 'إدارة الكورسات والامتحانات ذات التصحيح التلقائي والتحديات الحية أونلاين وأوفلاين',
+        },
+        {
+          en: 'QR-verified digital certificates and smart attendance tracking per cohort',
+          ar: 'إصدار شهادات رقمية موثّقة برمز QR ونظام حضور رقمي دقيق للمتدربين',
+        },
+        {
+          en: 'Unified institute & trainer control dashboard built for Arabic educational workflows',
+          ar: 'لوحة تحكم موحّدة لإدارة المعهد والمدربين بتجربة عربية متكاملة',
+        },
+      ],
+      architecture: [
+        {
+          id: 'fe',
+          stage: { en: 'LMS Frontend', ar: 'واجهة المنصة' },
+          tech: 'Next.js + RTL UI',
+          detail: {
+            en: 'Fast Arabic-first learning portal for students, trainers, and institute admins.',
+            ar: 'بوابة تعليمية عربية سريعة للمتدربين والمدربين وإدارة المعاهد.',
+          },
+        },
+        {
+          id: 'exams',
+          stage: { en: 'Assessment Engine', ar: 'محرك الاختبارات' },
+          tech: 'Auto-Grading + Live',
+          detail: {
+            en: 'Instant exam grading, live challenges, and progress analytics.',
+            ar: 'تصحيح تلقائي فوري للامتحانات وتحديات تفاعلية حية وتحليلات أداء.',
+          },
+        },
+        {
+          id: 'certs',
+          stage: { en: 'QR Credentials', ar: 'شهادات QR' },
+          tech: 'Verified QR + Attendance',
+          detail: {
+            en: 'Tamper-evident QR certificate verification and digital attendance logs.',
+            ar: 'توثيق الشهادات برمز QR قابل للتحقق وسجلات حضور رقمية.',
+          },
+        },
+        {
+          id: 'edge',
+          stage: { en: 'Cloud Hosting', ar: 'الاستضافة السحابية' },
+          tech: 'Vercel Production',
+          detail: {
+            en: 'High-availability deployment on www.ruwaad.app across mobile and desktop.',
+            ar: 'نشر سحابي مستقر وسريع عبر www.ruwaad.app على الهاتف والكمبيوتر.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'car-gps',
+      index: '03',
       title: {
         en: 'Car GPS Companion & Telemetry HUD',
         ar: 'تطبيق رفيق السيارة وتتبع GPS الذكي',
@@ -1203,7 +1273,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'isometric-farm',
-      index: '03',
+      index: '04',
       title: {
         en: 'Golden Harvest — Isometric Farm Lab',
         ar: 'الحصاد الذهبي — مختبر المزرعة الأيزومترية',
@@ -1274,7 +1344,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'tayarat-archive',
-      index: '04',
+      index: '05',
       title: {
         en: 'Tayarat Waraq Digital Archive',
         ar: 'الأرشيف الرقمي لمجلة طيارات ورق',
@@ -1345,7 +1415,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'spatial-gis',
-      index: '05',
+      index: '06',
       title: {
         en: 'Spatial Cartography & Layer Inspector',
         ar: 'مختبر الخرائط المكانية وطبقات الارتفاع',
