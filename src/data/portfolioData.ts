@@ -234,7 +234,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v9';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v10';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -850,7 +850,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       featuredSpan: 'wide',
       behanceUrl: 'https://www.behance.net/gallery/245173897/Truth-Guardians-Identity',
       coverImage:
-        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1dfbd4245173897.69a7e179629fc.jpg',
+        'https://mir-s3-cdn-cf.behance.net/projects/max_808/1d1e2a245173897.Y3JvcCwyODc2LDIyNTAsMTExNyww.jpg',
       galleryImages: [
         'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1dfbd4245173897.69a7e179629fc.jpg',
         'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/236a36245173897.69a7e17963bd2.jpg',
