@@ -194,7 +194,7 @@ export function AppsDigitalLab({
     <section
       id="lab"
       aria-labelledby="lab-heading"
-      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-8 sm:py-12 lg:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Header + Morphing Device Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-6">

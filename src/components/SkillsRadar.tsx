@@ -53,7 +53,7 @@ export function SkillsRadar({ axes, locale, onOpenProofProject }: SkillsRadarPro
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-8 sm:py-12 lg:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Header + Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">

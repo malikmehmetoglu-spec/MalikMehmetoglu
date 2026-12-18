@@ -332,8 +332,9 @@ export function Hero({
         <div
           className="w-full h-full opacity-75"
           style={{
-            background:
-              'radial-gradient(62% 58% at 62% 42%, rgba(255, 145, 0, 0.34) 0%, rgba(124, 45, 18, 0.22) 45%, rgba(8, 5, 3, 0) 78%)',
+            background: isRtl
+              ? 'radial-gradient(62% 58% at 38% 42%, rgba(255, 145, 0, 0.34) 0%, rgba(124, 45, 18, 0.22) 45%, rgba(8, 5, 3, 0) 78%)'
+              : 'radial-gradient(62% 58% at 62% 42%, rgba(255, 145, 0, 0.34) 0%, rgba(124, 45, 18, 0.22) 45%, rgba(8, 5, 3, 0) 78%)',
           }}
         />
       </motion.div>
@@ -354,7 +355,7 @@ export function Hero({
         }
         className="hidden lg:block absolute inset-x-0 top-14 bottom-0 z-[2] origin-center will-change-transform"
       >
-        <div className={`w-full h-full relative ${isRtl ? '-scale-x-100' : ''}`}>
+        <div dir="ltr" className={`w-full h-full relative ${isRtl ? '-scale-x-100' : ''}`}>
           {!imgFailed ? (
             <img
               src={imgSrc}
@@ -378,13 +379,13 @@ export function Hero({
           )}
         </div>
 
-        {/* Desktop Seamless Edge-Feathering Vignette Mask */}
+        {/* Desktop Seamless Edge-Feathering Vignette Mask (exact mirror in RTL) */}
         <div
           aria-hidden="true"
           className="absolute inset-0 pointer-events-none"
           style={{
             background: isRtl
-              ? 'linear-gradient(90deg, rgba(8,5,3,0.92) 0%, rgba(8,5,3,0.65) 44%, rgba(8,5,3,0.06) 66%, rgba(8,5,3,0.35) 100%)'
+              ? 'linear-gradient(270deg, rgba(8,5,3,0.35) 0%, rgba(8,5,3,0.02) 18%, rgba(8,5,3,0.02) 42%, rgba(8,5,3,0.58) 64%, rgba(8,5,3,0.93) 100%)'
               : 'linear-gradient(90deg, rgba(8,5,3,0.35) 0%, rgba(8,5,3,0.02) 18%, rgba(8,5,3,0.02) 42%, rgba(8,5,3,0.58) 64%, rgba(8,5,3,0.93) 100%)',
           }}
         />
@@ -421,7 +422,7 @@ export function Hero({
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           className="lg:hidden relative mb-5 rounded-[24px] overflow-hidden border border-[#FFB347]/22 bg-[#110B06] shadow-[0_20px_50px_rgba(0,0,0,0.65)] h-[290px] sm:h-[360px]"
         >
-          <div className={`w-full h-full ${isRtl ? '-scale-x-100' : ''}`}>
+          <div dir="ltr" className={`w-full h-full ${isRtl ? '-scale-x-100' : ''}`}>
             {!imgFailed ? (
               <img
                 src={imgSrc}

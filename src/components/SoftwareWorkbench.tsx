@@ -138,7 +138,7 @@ export function SoftwareWorkbench({
     <section
       id="arsenal"
       aria-labelledby="arsenal-heading"
-      className="relative py-12 sm:py-16 lg:py-20 px-4 sm:px-8 max-w-[1320px] mx-auto overflow-hidden"
+      className="relative py-8 sm:py-12 lg:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto overflow-hidden"
     >
       {/* Header & Animated Filter Tabs */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 mb-7">

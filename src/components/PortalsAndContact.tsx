@@ -98,7 +98,7 @@ export function PortalsAndContact({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-8 sm:space-y-12"
+      className="relative py-8 sm:py-12 lg:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-8 sm:space-y-10"
     >
       {/* Header */}
       <div>

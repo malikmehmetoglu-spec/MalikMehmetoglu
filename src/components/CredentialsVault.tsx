@@ -163,7 +163,7 @@ export function CredentialsVault({
     <section
       id="credentials"
       aria-labelledby="credentials-heading"
-      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-10 sm:space-y-16"
+      className="relative py-8 sm:py-12 lg:py-14 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-8 sm:space-y-12"
     >
       {/* Header */}
       <div>
