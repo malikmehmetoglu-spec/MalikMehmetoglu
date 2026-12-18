@@ -237,28 +237,10 @@ export default function App() {
           onSelectToolChip={handleSelectToolChip}
         />
 
-        {/* Partner Organizations Infinite Looping Logo Slider (directly below Hero & above Languages) */}
+        {/* Partner Organizations Infinite Looping Logo Slider (directly below Hero) */}
         <PartnerLogosStrip locale={locale} />
 
-        {/* Section 5: Languages Mastered — Linguistic Frequency Matrix */}
-        <LanguagesMatrix languages={data.languages} locale={locale} />
-
-        {/* Section 6: Software & Creative-Tech Arsenal — Interactive Workbench */}
-        <SoftwareWorkbench
-          tools={data.software}
-          locale={locale}
-          externalSelectedToolName={selectedWorkbenchTool}
-          onJumpToFilteredWork={handleJumpToFilteredWork}
-        />
-
-        {/* Section 7: Core Skills — Dual-Axis Capability Radar */}
-        <SkillsRadar
-          axes={data.skillAxes}
-          locale={locale}
-          onOpenProofProject={handleOpenProofProject}
-        />
-
-        {/* Section 8: Innovative Design Projects Exhibition */}
+        {/* 01. Design Exhibition (8 Real Behance Projects) */}
         <DesignExhibition
           projects={data.designProjects}
           locale={locale}
@@ -269,7 +251,7 @@ export default function App() {
           onOpenProject={(proj) => setActiveCaseStudy(proj)}
         />
 
-        {/* Section 9: Innovative Coded Apps & Websites Lab */}
+        {/* 02. Digital Product Lab (8 Real Live Coded Apps & Websites) */}
         <AppsDigitalLab
           apps={data.digitalApps}
           locale={locale}
@@ -277,10 +259,25 @@ export default function App() {
           onSelectAppId={setSelectedLabAppId}
         />
 
-        {/* Section 10: Work History & Organizations */}
+        {/* 03. Software & Creative-Tech Arsenal — Dual Counter-Scrolling Ribbons */}
+        <SoftwareWorkbench
+          tools={data.software}
+          locale={locale}
+          externalSelectedToolName={selectedWorkbenchTool}
+          onJumpToFilteredWork={handleJumpToFilteredWork}
+        />
+
+        {/* 04. Core Skills — Dual-Axis Capability Radar */}
+        <SkillsRadar
+          axes={data.skillAxes}
+          locale={locale}
+          onOpenProofProject={handleOpenProofProject}
+        />
+
+        {/* 05. Experience & Organizations */}
         <ExperienceTimeline experiences={data.experiences} locale={locale} />
 
-        {/* Section 11: Certificates Vault & Awards Hall of Recognition */}
+        {/* 06. Certificates Vault & Awards Hall of Recognition */}
         <CredentialsVault
           certificates={data.certificates}
           awards={data.awards}
@@ -289,7 +286,10 @@ export default function App() {
           onJumpToAwardProject={handleJumpToAwardProject}
         />
 
-        {/* Section 13: Magnific Storefront, Behance Portal, Social Bento & WhatsApp Brief Builder */}
+        {/* 07. Languages Mastered — Supporting Credential Section */}
+        <LanguagesMatrix languages={data.languages} locale={locale} />
+
+        {/* 08. Storefront, Behance Portal, Social Bento & WhatsApp Brief Builder */}
         <PortalsAndContact
           data={data}
           locale={locale}
