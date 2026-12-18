@@ -251,15 +251,15 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     headlineLine1: {
       en: 'Designing Worlds.',
-      ar: 'تصميم عوالم بصرية.',
+      ar: 'نصمّم عوالم بصرية.',
     },
     headlineAccent: {
       en: 'Interactive',
-      ar: 'واقعاً تفاعلياً',
+      ar: 'ونبني',
     },
     headlineLine2: {
       en: 'Building Realities.',
-      ar: 'وبناء تجارب رقمية.',
+      ar: 'تجارب تفاعلية.',
     },
     roles: [
       { en: 'Art Director', ar: 'مدير فني' },
@@ -1745,13 +1745,30 @@ export function loadPortfolioData(): PortfolioData {
         ? DEFAULT_HERO_PORTRAIT
         : savedHeroUrl;
 
+    const savedProfile = parsed.profile ?? {};
+    const migratedHeadlineLine1 =
+      savedProfile.headlineLine1?.ar === 'تصميم عوالم بصرية.'
+        ? { ...savedProfile.headlineLine1, ar: DEFAULT_PORTFOLIO_DATA.profile.headlineLine1.ar }
+        : savedProfile.headlineLine1 ?? DEFAULT_PORTFOLIO_DATA.profile.headlineLine1;
+    const migratedHeadlineAccent =
+      savedProfile.headlineAccent?.ar === 'واقعاً تفاعلياً'
+        ? { ...savedProfile.headlineAccent, ar: DEFAULT_PORTFOLIO_DATA.profile.headlineAccent.ar }
+        : savedProfile.headlineAccent ?? DEFAULT_PORTFOLIO_DATA.profile.headlineAccent;
+    const migratedHeadlineLine2 =
+      savedProfile.headlineLine2?.ar === 'وبناء تجارب رقمية.'
+        ? { ...savedProfile.headlineLine2, ar: DEFAULT_PORTFOLIO_DATA.profile.headlineLine2.ar }
+        : savedProfile.headlineLine2 ?? DEFAULT_PORTFOLIO_DATA.profile.headlineLine2;
+
     return {
       ...DEFAULT_PORTFOLIO_DATA,
       ...parsed,
       profile: {
         ...DEFAULT_PORTFOLIO_DATA.profile,
-        ...(parsed.profile ?? {}),
+        ...savedProfile,
         heroImageUrl: migratedHeroUrl,
+        headlineLine1: migratedHeadlineLine1,
+        headlineAccent: migratedHeadlineAccent,
+        headlineLine2: migratedHeadlineLine2,
         magnificStats: {
           ...DEFAULT_PORTFOLIO_DATA.profile.magnificStats,
           ...(parsed.profile?.magnificStats ?? {}),

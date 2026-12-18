@@ -509,11 +509,19 @@ export function Hero({
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className="font-hero-display font-extrabold text-[clamp(2.25rem,4.3vw,3.95rem)] leading-[1.03] text-[#FDF6EC] text-balance"
+                className={`font-hero-display font-extrabold text-[clamp(2.25rem,4.3vw,3.95rem)] text-[#FDF6EC] text-balance ${
+                  isRtl ? 'leading-[1.32]' : 'leading-[1.03]'
+                }`}
               >
                 <span className="block">{data.profile.headlineLine1[locale]}</span>
                 <span className="block mt-1">
-                  <span className="font-hero-editorial italic font-normal text-[#FFD166] pr-2.5 text-[1.12em]">
+                  <span
+                    className={
+                      isRtl
+                        ? 'font-hero-editorial font-bold text-[#FFD166] pe-2.5'
+                        : 'font-hero-editorial italic font-normal text-[#FFD166] pe-2.5 text-[1.12em]'
+                    }
+                  >
                     {data.profile.headlineAccent[locale]}
                   </span>
                   <span>{data.profile.headlineLine2[locale]}</span>
