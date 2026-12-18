@@ -1,0 +1,236 @@
+ROLE & OBJECTIVE
+Act as a Principal Creative Technologist, Awwwards-winning Art Director, and Senior Frontend Engineer. Build a breathtaking, boundary-pushing, ultra-interactive personal CV and creative portfolio web application using React, TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
+
+I have attached my signature hero portrait image (a 16:9 widescreen cinematic low-angle three-quarter studio portrait of me on the left-center looking calmly upward to the right, wearing a plain black crewneck t-shirt with no glasses, set against a dramatic smooth glowing amber-orange to deep burnt-orange gradient backdrop). You MUST integrate this exact attached portrait directly into the Hero section as the living visual centerpiece, designing the entire website’s color system, lighting physics, glassmorphism, and motion language around it so the whole experience feels like a single continuous, museum-grade digital artwork.
+
+Do NOT build a generic SaaS template or boring resume grid. Do NOT leave incomplete stubs or TODOs. Build the complete, runnable, visually astonishing, responsive multi-section web application in one cohesive build.
+
+======================================================================
+1. ART DIRECTION, COLOR DNA & TYPOGRAPHY SYSTEM
+======================================================================
+Aesthetic Concept: "LIQUID AMBER TELEMETRY" — an editorial darkroom portfolio fused with luxury spatial HUD glassmorphism and kinetic motion design.
+
+Color Palette (strictly derived from the attached portrait):
+- Canvas Void Base: #080503 (ultra-deep warm espresso-obsidian, never sterile gray/blue black)
+- Surface Elevated: #110B06 (deep roasted umber)
+- Surface Glass: rgba(20, 12, 5, 0.56) with backdrop-filter: blur(18px) saturate(140%)
+- Hairline Glass Border: 1px solid rgba(255, 179, 71, 0.16) (brightens to rgba(255, 196, 102, 0.45) on hover)
+- Primary Accent (Amber Glow): #F59E0B / #FF9100
+- Secondary Highlight (Molten Gold): #FFD166
+- Deep Depth Shadow (Burnt Sienna): #7C2D12 / #3B1206
+- Primary Text (Warm Ivory): #FDF6EC
+- Secondary Text (Muted Sand): #C8B6A0
+- Subtle Technical Meta Text: #8C7761
+- WhatsApp Accent (Harmonized Emerald): #25D366 (used tastefully with warm dark glass framing so it stays refined and unmistakable)
+
+Visual Texture & Lighting:
+- Add a subtle full-screen SVG fractalNoise film-grain overlay (pointer-events-none, fixed, opacity 0.03) for tactile photographic warmth.
+- Implement a global ambient "Cursor Torch" radial gradient glow that gently illuminates card borders and glass surfaces near the user's pointer.
+- Custom Scroll Progress Bar running along the very top edge (glowing molten gold hairline).
+
+Typography (load from Google Fonts):
+- Display / Hero Headlines: "Syne" (700/800) or "Space Grotesk" (500–700) — tight tracking (-0.03em).
+- Editorial Italic Accent (for evocative keywords): "Instrument Serif" italic.
+- Clean UI Body Text: "Plus Jakarta Sans" (400–600).
+- Telemetry, Coordinates, Version Codes, Years & Metrics: "JetBrains Mono" (400–500).
+- Full Arabic Support (RTL mode): "IBM Plex Sans Arabic" (300–700) + "Cairo" for display when the user switches the site language to Arabic.
+
+======================================================================
+2. ARCHITECTURE & SINGLE SOURCE OF TRUTH (NO-CODE FRIENDLY)
+======================================================================
+Create a dedicated, cleanly structured, strongly typed data file: src/data/portfolioData.ts
+All personal info, bilingual strings (en / ar), social links, WhatsApp number, Magnific storefront URL, Behance URL, languages, software tools, skill axes, certificates, awards, work experience timeline, client logos, design projects, and coded apps/websites MUST live inside this single file.
+
+Pre-populate portfolioData.ts with polished, realistic starter content incorporating these authentic creative-tech domains and flagship projects:
+- Flagship Editorial Project: "Tayarat Waraq Magazine" (A4 cultural & puzzle magazine; 105 heritage issues produced in 2014, relaunched with Issue 106 blending AI workflows and a handcrafted screen-print aesthetic, featuring the recurring puzzle mascot "Zakzouk").
+- Flagship Branding Project: "Home Optical" (Minimalist flat geometric H+O monogram brand identity and luxury white box & paper bag packaging design).
+- Software & Tech Ecosystem reflecting a real multidisciplinary builder stack: QGIS, Blender, GitHub, Vercel, Supabase, Google AI Studio, Google Antigravity, Adobe Photoshop, Adobe Illustrator, Adobe InDesign, Figma, Magnific AI / Generative Workflows.
+- App / Web Lab starter entries: Custom Car GPS Companion Web App Architecture (Vercel + Supabase + Map/Telemetry UI), Interactive Isometric Casual Farm Game Concept (Asset Pipeline + Web Canvas Preview), plus additional creative web experiments.
+- Clearly structured editable fields for Career History, Client Logos, Certificates, Awards, Social Links, Behance profile URL, Magnific Contributor storefront URL, and WhatsApp direct contact number—ready to customize effortlessly without touching component code.
+
+IMPORTANT: Build a graceful hero-portrait loader so the attached image renders seamlessly (bind it as the primary hero visual asset and also expose an image upload/URL override inside the built-in Live Studio CMS Drawer described in Section 14, so the user can always swap or adjust the hero photo directly in-browser).
+
+======================================================================
+3. HERO HEADER — LIVING INTERACTIVE CINEMATIC STAGE
+======================================================================
+Full-viewport (100svh, min-h-[720px]) locked cinematic composition crafted specifically around the attached portrait image.
+
+Image Integration & Seamless Blending:
+- Place the attached portrait spanning the full hero backdrop with object-cover and object-position optimized so my face, beard, and upward-right gaze anchor cleanly in the left-to-center third (roughly 12%–48% horizontal on desktop).
+- Add smooth CSS edge-feathering radial and linear vignette masks on the left, right, and bottom edges fading seamlessly into #080503 canvas void so the orange gradient melts invisibly into the rest of the website with zero hard cut lines.
+- Place ALL interactive HUD elements, headlines, and floating cards cleanly across the open RIGHT side and subtle outer corners. NEVER cover or obscure my eyes, nose, beard, or head silhouette.
+
+Multi-Layer Mouse-Reactive 3D Motion System (Framer Motion useMotionValue + useSpring + 3D perspective):
+1. Background Depth Layer: Soft pulsing volumetric warm amber light aura drifting inversely to mouse movement (±28px).
+2. Hero Portrait Layer: Ultra-smooth subtle parallax shift (±10px X, ±6px Y) + delicate micro 3D tilt (rotateX/Y ±1.2deg) giving tangible photographic depth.
+3. Atmospheric Particle Canvas (<canvas>): Minimal, golden floating bokeh embers and light-dust particles rising slowly through the illuminated amber backdrop on the right, subtly pushed away by mouse velocity.
+4. Floating Glassmorphic Interactive HUD Elements (right half & corners, inspired by luxury telemetry UI):
+   - Sleek Floating Top Navbar (glass pill bar): minimalist anchor links (Work, Digital Lab, Arsenal, Journey, Credentials, Contact), plus quick toggles for [EN / AR], [⌘K Search], [Sound FX], and [Quick CV Scan Mode].
+   - Availability Telemetry Pill: pulsing amber/emerald dot + "AVAILABLE FOR SELECT PROJECTS" + live real-time ticking digital clock (HH:MM:SS) and cursor X/Y coordinate micro-readout in JetBrains Mono.
+   - Kinetic Hero Display Typography: Staggered word-reveal headline (e.g., "DESIGNING WORLDS. / BUILDING INTERACTIVE REALITIES." with the italic serif accent), plus a smooth rotating role ticker ("Art Director", "Brand Designer", "Creative Technologist", "Editorial Publisher", "AI-Assisted Web Builder").
+   - Interactive Magnetic Micro-Cards (hovering tilts them in 3D with traveling glass glare sheen):
+     * Quick Status Card: "Interactive CV v2026" with animated radial completion ring (100%) and subtle "Scroll to Explore" trigger.
+     * Highlight Stat Pods: animated count-up odometers (e.g., "106+ Published Issues", "Multilingual", "Design × Code").
+     * Orbiting Floating Tool Chips: translucent mini badges ("Blender", "QGIS", "React + Vercel", "Supabase", "Brand Identity") gently bobbing on sine waves and magnetically reacting/drifting near the mouse cursor without ever feeling messy.
+     * Dual Magnetic Hero CTAs: Primary molten-amber glowing button ("Explore Projects") + Secondary glass WhatsApp / Connect trigger ("Let's Talk").
+   - Scroll-Linked Hero Exit Choreography (useScroll + useTransform): As the visitor scrolls down, the portrait subtly scales up (1.0 → 1.09) and dims softly while the floating HUD cards disperse gently along depth axes into the void below, transitioning seamlessly into Section 4.
+
+On mobile (<=768px): Gracefully adapt layout — portrait framed prominently above with warm bottom gradient fade, zero clipped text, floating chips condensed cleanly into a tidy horizontal marquee strip below the headline, and zero heavy mouse-only gimmicks.
+
+======================================================================
+4. INTERACTIVE NAVIGATION & UTILITY DOCK
+======================================================================
+- Top minimal sticky glass bar appears smoothly after exiting the hero.
+- Include a sleek active-section scroll indicator (sliding amber pill via Framer Motion layoutId).
+- Persistent floating mini action cluster at the bottom edge (compact, tasteful, non-intrusive):
+  1. Signature WhatsApp Direct Contact Floating Button (distinctive green-emerald pulsing aura housed in dark obsidian glass; expands on hover into "Chat on WhatsApp • Quick Reply" and opens wa.me with a smart pre-filled message).
+  2. Minimalist AI Resume Concierge Orb (opens local CV assistant drawer).
+
+======================================================================
+5. LANGUAGES MASTERED — SONIC & RADIAL PROFICIENCY MATRIX
+======================================================================
+Do NOT display plain progress bars. Present spoken/written languages as an interactive "Linguistic Frequency Matrix":
+- Each language displays as a tactile frosted-glass card with a custom animated SVG radial dial (showing Reading, Writing, Speaking, Listening segmented arcs), CEFR proficiency badge (Native / C2 / C1 / B2, etc.), native script emblem, and animated subtle audio-wave bars.
+- Hovering/selecting a language dynamically previews a refined editorial greeting written in that exact language and script with a live phonetic/meaning caption and animates the radial arcs smoothly.
+- Support effortless addition/editing of languages in portfolioData.ts (Arabic, English, plus customizable entries).
+
+======================================================================
+6. SOFTWARE & CREATIVE-TECH ARSENAL — "THE INTERACTIVE WORKBENCH"
+======================================================================
+Transform software proficiency into an unforgettable interactive "Orbital Tool Matrix & Bento Command Deck":
+- Filter tabs with animated underline: All | Design & Print | 3D & GIS | Web & Cloud | AI Studio Stack.
+- Interactive Node/Tile Grid showcasing every mastered program (Photoshop, Illustrator, InDesign, Figma, Blender, QGIS, GitHub, Vercel, Supabase, Google AI Studio, Google Antigravity, Magnific AI).
+- Each tool card features: sleek icon/monogram, proficiency percentage arc, years of mastery, primary workflow tag, and an interactive hover spotlight glow.
+- Smart Cross-Linking: Clicking or hovering a software tile displays a sleek connected detail ribbon showing exact deliverables built with that tool AND a quick link button ("View Projects Using QGIS / Blender / etc.") that jumps to and auto-filters the Design Gallery or Digital Lab below!
+- Include a subtle background interactive SVG connection-lines effect ("workflow bridges") visually linking Design → 3D/GIS → Cloud Deployment.
+
+======================================================================
+7. CORE SKILLS — DUAL-AXIS CAPABILITY RADAR & IMPACT CARDS
+======================================================================
+- Build a custom animated SVG Radar / Spider Chart comparing Core Creative vs. Technical pillars (Brand Identity, Editorial Publishing, UI/UX & Motion, 3D Visualization, GIS & Spatial Mapping, Web/App Building, AI Workflows, Commercial Asset Design).
+- Hovering a vertex on the radar highlights the matching expandable Capability Card beside it, revealing concrete deliverables, tools leveraged, workflow philosophy, and signature project proof.
+- Include an interactive mode toggle on the chart: "Creative Vision" vs. "Technical Execution" vs. "Balanced Hybrid".
+
+======================================================================
+8. INNOVATIVE DESIGN PROJECTS EXHIBITION
+======================================================================
+Make showcasing graphic, editorial, and branding design feel like walking through a futuristic physical-digital gallery:
+- View-Mode Switcher allowing visitors to toggle smoothly between:
+  1. "3D Stage" — Perspective Coverflow / Tilted spatial carousel draggable with mouse/touch or arrow keys, where the active project snaps center with volumetric amber backlight.
+  2. "Editorial Strip" — Cinematic horizontal-scroll artbook strip with parallax inner framing.
+  3. "Curated Grid" — Asymmetric Bento masonry grid with discipline filter pills (All, Branding, Editorial, Packaging, Illustration, Print).
+- Interactive Case-Study Modal / Fullscreen Drawer when clicking any project:
+  * Large high-resolution art direction showcase with subtle scroll parallax.
+  * Metadata strip: Year, Client, Role, Format, Deliverables, Software Used.
+  * Structured narrative: The Challenge → Creative Concept → Execution → Outcome/Impact.
+  * Signature Interactive "Loupe / Before-After Comparison Slider": let visitors drag a vertical glowing golden handle across project visuals to inspect Flat Monogram vs. Luxury Mockup OR Wireframe/Raw Sketch vs. Final Print-Ready Artwork (e.g., Home Optical H+O flat mark vs. dark/light luxury box aesthetic, and Tayarat Waraq raw layout vs. screen-print cover).
+  * Next / Previous keyboard navigation (← / →) and ESC to close.
+- Use rich, bespoke high-craft CSS/SVG generated art-direction compositions & vector mockups directly inside the demo cards so every project card looks crisp, editorial, and stunning immediately out of the box (never broken blank image boxes!).
+
+======================================================================
+9. INNOVATIVE CODED APPS & WEBSITES LAB
+======================================================================
+Do NOT show web apps as ordinary rectangular thumbnails. Design a "Live Digital Product Lab & Interactive Device Stage":
+- Left Vertical Rail: Interactive project selector list styled like a sleek developer command manifest (monospace index numbers 01, 02, 03..., live status badge "LIVE" / "PROTOTYPE" / "CONCEPT", tech stack chips).
+- Center Interactive Viewport Stage: A realistic frameless glossy device chassis that smoothly morphs via Framer Motion layout animations between:
+  * Desktop Browser Frame (with realistic minimal window controls and URL bar)
+  * Tablet Frame
+  * Mobile Phone Frame
+- Inside the active device frame: render an actual miniature INTERACTIVE live UI preview of each built web app or game (e.g., interactive clickable telemetry map preview for the Car GPS Companion concept; interactive mini visual dashboard for Tayarat Waraq digital archive; interactive isometric farm tile inspector for the game asset pipeline).
+- Below/Beside the Stage: Interactive "Architecture Flow Diagram" (Frontend → Auth/API → Database → Edge Hosting nodes that glow when hovered with plain-English tooltips explaining each layer), key technical highlights, live demo button, and GitHub repository button.
+
+======================================================================
+10. WORK HISTORY & ORGANIZATIONS — "THE LIVING SCROLL THREAD"
+======================================================================
+- Build an awe-inspiring vertical timeline powered by Framer Motion useScroll + useTransform: a glowing molten-amber SVG path physically draws itself downward as the user scrolls, igniting circular milestone nodes with warm pulse rings when reached.
+- Alternating left/right glass editorial cards (collapsing cleanly into a single left-aligned spine on mobile).
+- Each organization card displays: Role Title, Organization Name, Employment Type / Remote badge, Start–End Date Range (JetBrains Mono), Location, summary sentence, quantified achievement pills, tools used, and an interactive expandable "Key Deliverables & Story" accordion.
+- Add compact Era/Role filter pills above the timeline (All Roles, Creative & Design, Publishing, Web & Tech, Freelance/Clients).
+
+======================================================================
+11. ORGANIZATIONS & CLIENT LOGOS WALL — VELOCITY MARQUEE
+======================================================================
+- Build a dual-row seamless infinite horizontal marquee of organization/client logos (Row 1 glides left; Row 2 glides right).
+- Physics Bonus: Tie marquee speed and subtle skew/direction dynamically to user vertical scroll velocity (useVelocity + useTransform) — scrolling quickly gently accelerates the logos like liquid film! Pause smoothly on hover.
+- Styling: Each logo sits inside a hairline-bordered dark-glass cell. At rest, logos render elegantly in monochrome warm ivory (60% opacity). On hover, the hovered logo ignites to full crisp brightness with a subtle warm amber under-glow, lifting softly and revealing a sleek floating tooltip: Organization Name • Collaboration Year • Project Category.
+- Clicking any logo smoothly highlights or filters related work items from that organization!
+- Include crisp SVG typographic emblem marks for placeholder/real entities (such as Tayarat Waraq and Home Optical) so everything renders razor-sharp with zero broken images.
+
+======================================================================
+12. CERTIFICATES VAULT & AWARDS HALL OF RECOGNITION
+======================================================================
+A) Certificates Vault — 3D Holographic Foil Deck:
+- Display certificates as collectible, museum-grade dark-glass cards equipped with realistic 3D mouse-tracking tilt AND a shifting metallic amber-gold holographic foil sheen gradient gliding across the surface.
+- Each card shows Issuer Badge, Certificate Title, Date Earned, Credential ID (monospace), and Category pill.
+- Clicking opens a full high-resolution Certificate Lightbox modal with crisp inspect/zoom controls, verification URL button, and print/copy ID action.
+
+B) Awards & Honors — Illuminated Trophy Pedestal Strip:
+- Feature a dramatic horizontal spotlight showcase where awards sit like engraved obsidian-and-gold monolith plaques flanked by refined minimal SVG laurel wreaths.
+- Display Award Title, Granting Body, Year, Winning Project (clickable jump link to that exact project!), and Category.
+- Subtle animated golden spark dust rises faintly inside the spotlight beam of the active/hovered award card.
+
+======================================================================
+13. COMMERCIAL STOREFRONT (MAGNIFIC), BEHANCE & SOCIAL CONTACT ECOSYSTEM
+======================================================================
+Design two jaw-dropping flagship external portal cards side-by-side (or stacked dramatically in an asymmetric bento split):
+
+A) MAGNIFIC — Commercial Design Storefront Spotlight:
+- Dedicated high-impact featured showcase card highlighting my commercial stock & design assets available for license/purchase on Magnific (magnific.com / contributor.magnific.com).
+- Left side of card: glowing "AVAILABLE FOR LICENSE" pulse indicator, bold display headline ("Acquire My Design Assets on Magnific"), asset categories pills (Vectors, Illustrations, PSD Mockups, Templates), quick stats styling, and a glowing magnetic CTA button ("Visit My Magnific Store →") opening the external profile URL in a new tab, plus a secondary "Copy Store Link" icon button with toast feedback.
+- Right side of card: an animated tilted infinite mini-mosaic grid showing crisp stylized previews of vector artwork, templates, and editorial illustrations drifting gently behind glass.
+
+B) BEHANCE — Curated Visual Portfolio Portal:
+- Dedicated companion portal card styled with sleek Behance electric-blue subtly tamed and harmonized against warm obsidian glass and fine amber specular borders.
+- Features an interactive "Fanned 3D Case-Study Card Stack" — hovering smoothly fans out 4 layered visual preview cards in depth with crisp spring physics.
+- Prominent button ("Explore Full Portfolio on Behance →") + follower/view/appreciation showcase slots.
+
+C) Social Media Bento Hub & WhatsApp Conversion Section:
+- Clean asymmetric Bento grid for social profiles (Behance, Magnific, GitHub, LinkedIn, Instagram, X, YouTube, Direct Email with one-click copy-to-clipboard and animated confirmation toast).
+- Signature Contact & "Smart WhatsApp Brief Builder":
+  * Interactive quick-project configurator where visitors pick project type chips (Brand Identity, Editorial / Magazine, Web App / Site, 3D & GIS, Design Pack, Consulting), timeline urgency, and enter a short name/note.
+  * Live preview shows the exact polished message being composed in real time.
+  * Clicking the prominent glowing emerald-and-obsidian "Send Brief via WhatsApp" button immediately opens https://wa.me/{number}?text={encodedMessage} — zero friction, zero backend required!
+
+======================================================================
+14. MY EXTRA "BEYOND IMAGINATION" SIGNATURE FEATURES
+======================================================================
+Implement ALL of these tasteful, genuinely useful delight multipliers:
+1. Interactive Command Palette (⌘K / Ctrl+K or header search button): Instant keyboard-navigable fuzzy search jumping to any section, switching EN/AR language, toggling Sound FX, filtering projects by tool (e.g., typing "Blender" or "QGIS"), triggering Print CV, copying email, or opening WhatsApp.
+2. Bilingual English / Arabic Switcher (EN ↔ AR) with True RTL/LTR Flip: Smoothly translates all navigation, section headings, controls, and starter data, switches document direction (dir="rtl"/"ltr"), flips directional arrows/marquees, and activates IBM Plex Sans Arabic typography seamlessly.
+3. Procedural Web Audio Micro-SFX (Muted by default, toggle icon in navbar): Using the pure browser Web Audio API (zero external audio files), play subtle tactile clicks, warm glassy hover harmonics, and soft airy drawer transitions when enabled.
+4. "Ask My CV" Local Interactive Concierge Drawer: Triggered by a sleek secondary floating button, opens a polished dark-glass chat drawer powered by smart client-side semantic/keyword lookup over portfolioData.ts (ZERO exposed API keys needed!). Include clickable quick-prompt chips ("What software does he master?", "Show web apps & code projects", "How can I buy his designs?", "Show awards & certificates", "Start a project on WhatsApp") returning crisp typed answers with direct scroll-to-section action buttons.
+5. Recruiter 30-Second Quick-Scan Mode: A navbar toggle pill that activates a ultra-clean, high-contrast executive summary overlay condensing role, key metrics, top languages, core tools, work timeline, certificates, awards, and contact buttons into one instantly scannable single view.
+6. One-Click Print / Export A4 CV (@media print): Clicking "Download CV" launches a dedicated crisp, ink-friendly white-and-amber A4 resume layout generated dynamically from portfolioData.ts so printed PDFs look designer-grade.
+7. Built-In Live No-Code Studio CMS Drawer (triggered via subtle gear icon in footer or Shift+E): Enables me to visually edit my name, headline, bio, WhatsApp number, Magnific/Behance/social URLs, hero image upload/URL, languages, software items, projects, awards, and certificates right inside the browser, auto-saved to localStorage, with one-click "Export JSON / Download Config" and "Reset Demo Data" buttons!
+8. Custom Magnetic Desktop Cursor: A tiny glowing amber core dot + lagging spring outer ring that smoothly morphs size and displays crisp monospace micro-labels ("VIEW", "DRAG", "INSPECT", "OPEN", "COPY", "CHAT") based on hovered element data attributes. Automatically disabled on touch devices and respects prefers-reduced-motion.
+
+======================================================================
+15. TECHNICAL QUALITY, PERFORMANCE & RESPONSIVENESS
+======================================================================
+- Strictly animate GPU-composited properties only (transform, opacity, clip-path) to maintain silky 60fps everywhere.
+- Use clean modular component architecture:
+  * src/data/portfolioData.ts
+  * src/utils/soundEngine.ts (Web Audio API micro-SFX)
+  * src/components/CustomCursor.tsx
+  * src/components/Navbar.tsx
+  * src/components/Hero.tsx
+  * src/components/LanguagesMatrix.tsx
+  * src/components/SoftwareWorkbench.tsx
+  * src/components/SkillsRadar.tsx
+  * src/components/DesignExhibition.tsx
+  * src/components/CaseStudyModal.tsx
+  * src/components/AppsDigitalLab.tsx
+  * src/components/ExperienceTimeline.tsx
+  * src/components/ClientLogoMarquee.tsx
+  * src/components/CredentialsVault.tsx
+  * src/components/PortalsAndContact.tsx
+  * src/components/CommandPalette.tsx
+  * src/components/ResumeConcierge.tsx
+  * src/components/StudioCmsDrawer.tsx
+  * src/components/QuickScanModal.tsx
+  * src/components/PrintCvLayout.tsx
+  * src/components/Toast.tsx
+- Provide proper ARIA labels, keyboard navigation (Escape closes modals/drawers, arrows cycle galleries), semantic HTML5 structure, Open Graph meta tags, and graceful prefers-reduced-motion handling.
+- Ensure pixel-perfect responsiveness across ultrawide desktop (1920px+), laptop (1280px–1440px), tablet (768px–1024px), and mobile (375px–430px) with zero horizontal overflow.
+
+Build this entire extraordinary portfolio experience now with obsessive visual polish, unforgettable micro-interactions, and flawless execution.
