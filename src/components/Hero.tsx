@@ -355,15 +355,29 @@ export function Hero({
         className="absolute inset-0 z-[2] origin-center will-change-transform"
       >
         {!imgFailed ? (
-          <img
-            src={imgSrc}
-            alt={data.profile.fullName[locale]}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className={`w-full h-[58%] sm:h-[64%] lg:h-full object-cover object-[24%_18%] lg:object-[14%_20%] select-none transition-transform duration-700 ${
-              isRtl ? '-scale-x-100' : ''
+          <div
+            className={`w-full h-[56%] sm:h-[62%] lg:h-full mt-12 sm:mt-14 lg:mt-0 transition-transform duration-700 ${
+              isRtl
+                ? 'lg:origin-bottom-right lg:scale-[0.89]'
+                : 'lg:origin-bottom-left lg:scale-[0.89]'
             }`}
-          />
+            style={{
+              WebkitMaskImage:
+                'linear-gradient(180deg, transparent 0%, black 14%, black 100%)',
+              maskImage:
+                'linear-gradient(180deg, transparent 0%, black 14%, black 100%)',
+            }}
+          >
+            <img
+              src={imgSrc}
+              alt={data.profile.fullName[locale]}
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              className={`w-full h-full object-cover object-[24%_14%] lg:object-[14%_16%] select-none transition-transform duration-700 ${
+                isRtl ? '-scale-x-100' : ''
+              }`}
+            />
+          </div>
         ) : (
           <div className="w-full h-full bg-gradient-to-br from-[#3B1206] via-[#7C2D12] to-[#F59E0B]/40 flex items-center justify-center">
             <span className="font-display text-6xl text-[#FFD166]/30">
