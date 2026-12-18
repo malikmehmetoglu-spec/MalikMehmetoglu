@@ -197,6 +197,18 @@ export function CaseStudyModal({
                         />
                       </figure>
                     ))}
+                    {project.videoEmbeds?.map((videoUrl, idx) => (
+                      <div key={videoUrl} className="relative w-full aspect-video bg-[#080503]">
+                        <iframe
+                          src={videoUrl}
+                          title={`${project.title[locale]} Video ${idx + 1}`}
+                          loading="lazy"
+                          allow="autoplay; fullscreen"
+                          allowFullScreen
+                          className="w-full h-full border-0"
+                        />
+                      </div>
+                    ))}
                   </div>
                 </div>
               ) : (
