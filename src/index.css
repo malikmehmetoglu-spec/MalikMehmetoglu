@@ -1,6 +1,50 @@
 @import "tailwindcss";
 @custom-variant dark (&:where(.dark, .dark *));
 
+@font-face {
+  font-family: 'Tajarib';
+  src: url('/fonts/Tajarib_Typeface_Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tajarib';
+  src: url('/fonts/Tajarib_Typeface_Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tajarib';
+  src: url('/fonts/Tajarib_Typeface_Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tajarib';
+  src: url('/fonts/Tajarib_Typeface_Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Tajarib';
+  src: url('/fonts/Tajarib_Typeface_Black.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Tajarib', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 :root {
   --void-base: #080503;
   --surface-elevated: #110B06;
@@ -22,22 +66,23 @@
   html {
     background-color: #080503;
     color: #FDF6EC;
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Tajarib', -apple-system, BlinkMacSystemFont, sans-serif;
     scroll-behavior: smooth;
   }
 
   html[dir='rtl'] {
-    font-family: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+    font-family: 'Tajarib', -apple-system, BlinkMacSystemFont, sans-serif;
   }
 
   html[dir='rtl'] .font-display {
-    font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'Tajarib', sans-serif;
     letter-spacing: 0;
   }
 
   body {
     background-color: #080503;
     color: #FDF6EC;
+    font-family: 'Tajarib', -apple-system, BlinkMacSystemFont, sans-serif;
     overflow-x: hidden;
   }
 
@@ -48,17 +93,36 @@
 }
 
 .font-display {
+  font-family: 'Tajarib', sans-serif;
+}
+
+.font-editorial {
+  font-family: 'Tajarib', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'Tajarib', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Preserve original English Hero/Header display & editorial fonts */
+html[dir='ltr'] .font-hero-display {
   font-family: 'Syne', sans-serif;
   letter-spacing: -0.03em;
 }
 
-.font-editorial {
+html[dir='ltr'] .font-hero-editorial {
   font-family: 'Instrument Serif', Georgia, serif;
 }
 
-.font-mono-tech {
-  font-family: 'JetBrains Mono', monospace;
-  font-variant-numeric: tabular-nums;
+html[dir='rtl'] .font-hero-display {
+  font-family: 'Tajarib', sans-serif;
+  letter-spacing: 0;
+}
+
+html[dir='rtl'] .font-hero-editorial {
+  font-family: 'Tajarib', sans-serif;
+  font-style: normal;
 }
 
 /* Liquid Amber Glass Surface */
