@@ -191,6 +191,11 @@ html[dir='rtl'] .font-hero-editorial {
   animation: marquee-x 28s linear infinite;
 }
 
+.partner-marquee-track {
+  animation: marquee-x 34s linear infinite;
+  will-change: transform;
+}
+
 @keyframes mosaic-float {
   0% {
     transform: translate3d(0, 0, 0);

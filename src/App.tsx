@@ -13,6 +13,7 @@ import { soundEngine } from './utils/soundEngine';
 import { CustomCursor } from './components/CustomCursor';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
+import { PartnerLogosStrip } from './components/PartnerLogosStrip';
 import { LanguagesMatrix } from './components/LanguagesMatrix';
 import { SoftwareWorkbench } from './components/SoftwareWorkbench';
 import { SkillsRadar } from './components/SkillsRadar';
@@ -264,10 +265,8 @@ export default function App() {
           onSelectToolChip={handleSelectToolChip}
         />
 
-        {/* Subtle Editorial Section Hairline Divider */}
-        <div className="max-w-[1320px] mx-auto px-5 sm:px-8">
-          <div className="h-px bg-gradient-to-r from-transparent via-[#FFB347]/20 to-transparent" />
-        </div>
+        {/* Partner Organizations Infinite Looping Logo Slider (directly below Hero & above Languages) */}
+        <PartnerLogosStrip locale={locale} />
 
         {/* Section 5: Languages Mastered — Linguistic Frequency Matrix */}
         <LanguagesMatrix languages={data.languages} locale={locale} />
