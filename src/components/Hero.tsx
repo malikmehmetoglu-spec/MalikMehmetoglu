@@ -338,7 +338,7 @@ export function Hero({
         />
       </motion.div>
 
-      {/* Layer 2 (Desktop lg+): Full-bleed Signature Hero Portrait with 3D micro-tilt, parallax, and darkroom feathering */}
+      {/* Layer 2 (Desktop lg+): Full-height Signature Hero Portrait showing full head, neck & shoulders with seamless feathering */}
       <motion.div
         style={
           prefersReducedMotion
@@ -352,25 +352,31 @@ export function Hero({
                 opacity: exitPortraitOpacity,
               }
         }
-        className="hidden lg:block absolute inset-x-0 top-16 bottom-0 z-[2] origin-center will-change-transform"
+        className="hidden lg:block absolute inset-x-0 top-14 bottom-0 z-[2] origin-center will-change-transform"
       >
-        {!imgFailed ? (
-          <img
-            src={imgSrc}
-            alt={data.profile.fullName[locale]}
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className={`w-full h-full object-cover object-[16%_8%] select-none transition-transform duration-700 ${
-              isRtl ? '-scale-x-100' : ''
-            }`}
-          />
-        ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#3B1206] via-[#7C2D12] to-[#F59E0B]/40 flex items-center justify-center">
-            <span className="font-display text-6xl text-[#FFD166]/30">
-              {data.profile.monogram}
-            </span>
-          </div>
-        )}
+        <div className={`w-full h-full relative ${isRtl ? '-scale-x-100' : ''}`}>
+          {!imgFailed ? (
+            <img
+              src={imgSrc}
+              alt={data.profile.fullName[locale]}
+              referrerPolicy="no-referrer"
+              onError={() => setImgFailed(true)}
+              style={{
+                WebkitMaskImage:
+                  'linear-gradient(90deg, rgba(0,0,0,0.92) 0%, #000 8%, #000 66%, rgba(0,0,0,0) 96%)',
+                maskImage:
+                  'linear-gradient(90deg, rgba(0,0,0,0.92) 0%, #000 8%, #000 66%, rgba(0,0,0,0) 96%)',
+              }}
+              className="h-full w-auto max-w-full object-contain object-left-bottom select-none transition-transform duration-700"
+            />
+          ) : (
+            <div className="w-full h-full bg-gradient-to-br from-[#3B1206] via-[#7C2D12] to-[#F59E0B]/40 flex items-center justify-center">
+              <span className="font-display text-6xl text-[#FFD166]/30">
+                {data.profile.monogram}
+              </span>
+            </div>
+          )}
+        </div>
 
         {/* Desktop Seamless Edge-Feathering Vignette Mask */}
         <div
@@ -378,8 +384,8 @@ export function Hero({
           className="absolute inset-0 pointer-events-none"
           style={{
             background: isRtl
-              ? 'linear-gradient(90deg, rgba(8,5,3,0.92) 0%, rgba(8,5,3,0.68) 42%, rgba(8,5,3,0.10) 64%, rgba(8,5,3,0.45) 100%)'
-              : 'linear-gradient(90deg, rgba(8,5,3,0.42) 0%, rgba(8,5,3,0.04) 20%, rgba(8,5,3,0.04) 42%, rgba(8,5,3,0.58) 64%, rgba(8,5,3,0.93) 100%)',
+              ? 'linear-gradient(90deg, rgba(8,5,3,0.92) 0%, rgba(8,5,3,0.65) 44%, rgba(8,5,3,0.06) 66%, rgba(8,5,3,0.35) 100%)'
+              : 'linear-gradient(90deg, rgba(8,5,3,0.35) 0%, rgba(8,5,3,0.02) 18%, rgba(8,5,3,0.02) 42%, rgba(8,5,3,0.58) 64%, rgba(8,5,3,0.93) 100%)',
           }}
         />
         <div
@@ -387,7 +393,7 @@ export function Hero({
           className="absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, #080503 0%, rgba(8,5,3,0.35) 10%, rgba(8,5,3,0.0) 24%, rgba(8,5,3,0.06) 58%, rgba(8,5,3,0.88) 86%, #080503 100%)',
+              'linear-gradient(180deg, #080503 0%, rgba(8,5,3,0.22) 8%, rgba(8,5,3,0.0) 18%, rgba(8,5,3,0.0) 78%, rgba(8,5,3,0.72) 93%, #080503 100%)',
           }}
         />
       </motion.div>
