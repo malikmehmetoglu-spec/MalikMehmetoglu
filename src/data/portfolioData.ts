@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v2';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v3';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -314,7 +314,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
   ],
 
-  heroToolChips: ['Illustrator', 'Photoshop', 'InDesign', 'Blender 3D', 'AutoCAD', 'Rhinoceros 7', 'Lumion', 'After Effects'],
+  heroToolChips: ['Illustrator', 'Photoshop', 'Blender', 'Spline', 'QGIS', 'ArcGIS', 'Power BI', 'Claude AI', 'Antigravity'],
 
   languages: [
     {
@@ -447,16 +447,32 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'blender',
-      name: 'Blender 3D',
+      name: 'Blender',
       monogram: 'Bl',
       category: '3d-gis',
-      proficiency: 88,
+      proficiency: 89,
       years: 6,
       workflowTag: { en: '3D Modeling, Animation & Product Renders', ar: 'النمذجة ثلاثية الأبعاد والتحريك والتصيير' },
       accentHex: '#EA7600',
       deliverables: [
         { en: '3D Modeling Curricula (ISRAR Project Trainer)', ar: 'مناهج تدريب النمذجة ثلاثية الأبعاد' },
         { en: 'Architectural & Packaging 3D Visualizations', ar: 'تصييرات معمارية وتغليف ثلاثي الأبعاد' },
+      ],
+      linkedSection: 'lab',
+      linkedFilter: 'isometric-farm',
+    },
+    {
+      id: 'spline',
+      name: 'Spline',
+      monogram: 'Sp',
+      category: '3d-gis',
+      proficiency: 86,
+      years: 3,
+      workflowTag: { en: 'Interactive 3D Web Scenes & Real-Time Assets', ar: 'مشاهد ثلاثية الأبعاد تفاعلية للويب' },
+      accentHex: '#A855F7',
+      deliverables: [
+        { en: 'Interactive 3D Hero Scenes & Product Showcases', ar: 'مشاهد 3D تفاعلية للواجهات والمنتجات' },
+        { en: 'Lightweight Real-Time Web 3D Exports', ar: 'تصدير نماذج ثلاثية الأبعاد خفيفة للويب' },
       ],
       linkedSection: 'lab',
       linkedFilter: 'isometric-farm',
@@ -510,20 +526,68 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       linkedFilter: 'spatial-gis',
     },
     {
-      id: 'excel-powerbi',
-      name: 'Excel & Power BI',
-      monogram: 'BI',
-      category: 'web-cloud',
+      id: 'qgis',
+      name: 'QGIS',
+      monogram: 'Qg',
+      category: '3d-gis',
+      proficiency: 91,
+      years: 6,
+      workflowTag: { en: 'Open-Source GIS Cartography & Elevation Data', ar: 'الخرائط الجغرافية والبيانات المكانية' },
+      accentHex: '#589632',
+      deliverables: [
+        { en: 'Humanitarian & Environmental Spatial Maps', ar: 'خرائط مكانية إنسانية وبيئية عالية الدقة' },
+        { en: 'Shapefile Processing & GeoJSON Layers', ar: 'معالجة الطبقات الجغرافية وبيانات التضاريس' },
+      ],
+      linkedSection: 'design',
+      linkedFilter: 'Print',
+    },
+    {
+      id: 'arcgis',
+      name: 'ArcGIS',
+      monogram: 'Ag',
+      category: '3d-gis',
       proficiency: 88,
       years: 5,
-      workflowTag: { en: 'Data Analysis & Stakeholder Dashboards', ar: 'تحليل البيانات ولوحات المعلومات' },
-      accentHex: '#F2C811',
+      workflowTag: { en: 'Enterprise GIS Analysis & Humanitarian Mapping', ar: 'تحليل نظم المعلومات الجغرافية الاحترافي' },
+      accentHex: '#0079C1',
       deliverables: [
-        { en: 'Humanitarian Information Processing Dashboards', ar: 'لوحات معالجة البيانات والمعلومات الإنسانية' },
-        { en: 'Campaign Engagement & Analytics Reports', ar: 'تقارير قياس الأداء والتفاعل الرقمي' },
+        { en: 'Geospatial Dashboards & Field Data Maps', ar: 'خرائط البيانات الميدانية ولوحات GIS' },
+        { en: 'Multi-Layer Cartographic Reporting', ar: 'إعداد التقارير والخرائط متعددة الطبقات' },
       ],
       linkedSection: 'lab',
       linkedFilter: 'spatial-gis',
+    },
+    {
+      id: 'powerbi',
+      name: 'Power BI',
+      monogram: 'BI',
+      category: 'web-cloud',
+      proficiency: 90,
+      years: 5,
+      workflowTag: { en: 'Interactive BI Dashboards & Data Modeling', ar: 'لوحات تحليل البيانات التفاعلية وذكاء الأعمال' },
+      accentHex: '#F2C811',
+      deliverables: [
+        { en: 'Humanitarian Information Processing Dashboards', ar: 'لوحات معالجة البيانات والمعلومات الإنسانية' },
+        { en: 'Executive KPI & Impact Visual Reports', ar: 'تقارير مؤشرات الأداء والأثر لصناع القرار' },
+      ],
+      linkedSection: 'lab',
+      linkedFilter: 'spatial-gis',
+    },
+    {
+      id: 'microsoft-office',
+      name: 'Microsoft Office',
+      monogram: 'Ms',
+      category: 'web-cloud',
+      proficiency: 95,
+      years: 11,
+      workflowTag: { en: 'Excel · PowerPoint · Word · Outlook · Access Suite', ar: 'حزمة أوفيس الكاملة: إكسل، باوربوينت، وورد، أوتلوك' },
+      accentHex: '#D83B01',
+      deliverables: [
+        { en: 'Advanced Excel Data Analysis & Stakeholder PowerPoints', ar: 'تحليل البيانات في Excel وعروض PowerPoint الاحترافية' },
+        { en: 'Executive Reports, Proposals & Office Automation', ar: 'التقارير المؤسسية والمقترحات وأتمتة العمل المكتبي' },
+      ],
+      linkedSection: 'design',
+      linkedFilter: 'Editorial',
     },
     {
       id: 'tableau',
@@ -540,6 +604,38 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       ],
       linkedSection: 'design',
       linkedFilter: 'Print',
+    },
+    {
+      id: 'claude-ai',
+      name: 'Claude AI',
+      monogram: 'Cl',
+      category: 'ai-stack',
+      proficiency: 94,
+      years: 3,
+      workflowTag: { en: 'AI Strategy, Copywriting & Code Synthesis', ar: 'الذكاء الاصطناعي في التحليل والبرمجة والمحتوى' },
+      accentHex: '#D97757',
+      deliverables: [
+        { en: 'Structured Data Workflows & Rapid Web Prototyping', ar: 'أتمتة تحليل البيانات وبناء النماذج السريعة' },
+        { en: 'Bilingual Editorial & Campaign Strategy Assistance', ar: 'صياغة المحتوى الاستراتيجي ثنائي اللغة' },
+      ],
+      linkedSection: 'lab',
+      linkedFilter: 'tayarat-archive',
+    },
+    {
+      id: 'antigravity',
+      name: 'Antigravity',
+      monogram: 'Ag',
+      category: 'ai-stack',
+      proficiency: 93,
+      years: 2,
+      workflowTag: { en: 'Agentic Full-Stack Engineering & Creative Apps', ar: 'هندسة التطبيقات الوكيلة وبناء المواقع التفاعلية' },
+      accentHex: '#FFD166',
+      deliverables: [
+        { en: 'End-to-End Interactive Web Apps & Portfolios', ar: 'بناء تطبيقات ومواقع تفاعلية متكاملة بسرعة قياسية' },
+        { en: 'Automated Deployment & Design-to-Code Workflows', ar: 'تحويل التصميم مباشرة إلى كود ونشر سحابي' },
+      ],
+      linkedSection: 'lab',
+      linkedFilter: 'car-gps',
     },
     {
       id: 'google-adwords',

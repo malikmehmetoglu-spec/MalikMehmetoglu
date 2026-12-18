@@ -196,6 +196,16 @@ html[dir='rtl'] .font-hero-editorial {
   will-change: transform;
 }
 
+.workbench-marquee-left {
+  animation: marquee-x 42s linear infinite;
+  will-change: transform;
+}
+
+.workbench-marquee-right {
+  animation: marquee-x 46s linear infinite reverse;
+  will-change: transform;
+}
+
 @keyframes mosaic-float {
   0% {
     transform: translate3d(0, 0, 0);
