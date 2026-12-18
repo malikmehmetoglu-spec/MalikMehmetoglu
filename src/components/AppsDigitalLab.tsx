@@ -12,6 +12,10 @@ import {
   BookOpen,
   Layers,
   CheckCircle2,
+  Activity,
+  Calendar,
+  Pill,
+  CreditCard,
 } from 'lucide-react';
 import { DigitalLabApp, Locale, UI_STRINGS } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
@@ -26,6 +30,178 @@ interface AppsDigitalLabProps {
 type DeviceFrame = 'desktop' | 'tablet' | 'mobile';
 
 /* ---------- Interactive Miniature Live Previews Inside Device Frame ---------- */
+
+function NabdClinicLivePreview({ locale }: { locale: Locale }) {
+  const [tab, setTab] = useState<'appointments' | 'rx' | 'billing'>('appointments');
+  const [checkedIn, setCheckedIn] = useState<Record<string, boolean>>({
+    'p-1': true,
+    'p-2': false,
+    'p-3': false,
+  });
+
+  const patients = [
+    {
+      id: 'p-1',
+      name: locale === 'en' ? 'Ahmad Al-Mansour' : 'أحمد المنصور',
+      time: '09:30',
+      dept: locale === 'en' ? 'Cardiology · Follow-up' : 'قلبية · مراجعة',
+    },
+    {
+      id: 'p-2',
+      name: locale === 'en' ? 'Sara Khaled' : 'سارة خالد',
+      time: '10:15',
+      dept: locale === 'en' ? 'Internal Med · New' : 'داخلية · زيارة جديدة',
+    },
+    {
+      id: 'p-3',
+      name: locale === 'en' ? 'Omar Youssef' : 'عمر يوسف',
+      time: '11:00',
+      dept: locale === 'en' ? 'Pharmacy · Rx Dispense' : 'صيدلية · صرف وصفة',
+    },
+  ];
+
+  return (
+    <div className="w-full h-full bg-[#090604] text-[#FDF6EC] p-3.5 flex flex-col gap-3 select-none">
+      {/* Header Bar */}
+      <div className="flex items-center justify-between gap-2 text-[11px] font-mono-tech">
+        <div className="flex items-center gap-1.5 text-[#FFD166]">
+          <Activity className="w-3.5 h-3.5 text-[#25D366]" />
+          <span>{locale === 'en' ? 'NABD CLOUD · CLINIC & RX' : 'نبض السحابي · العيادات والصيدليات'}</span>
+        </div>
+        <span className="px-2 py-0.5 rounded bg-[#25D366]/15 border border-[#25D366]/45 text-[#25D366] text-[10px]">
+          {locale === 'en' ? 'LIVE SYNC' : 'مزامنة لحظية'}
+        </span>
+      </div>
+
+      {/* Mini Module Switcher */}
+      <div className="grid grid-cols-3 gap-1.5">
+        {(
+          [
+            { id: 'appointments', icon: Calendar, en: 'Appointments', ar: 'المواعيد' },
+            { id: 'rx', icon: Pill, en: 'Prescriptions', ar: 'الوصفات' },
+            { id: 'billing', icon: CreditCard, en: 'Payments', ar: 'المدفوعات' },
+          ] as const
+        ).map((item) => {
+          const Icon = item.icon;
+          const active = tab === item.id;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => {
+                soundEngine.playClick();
+                setTab(item.id);
+              }}
+              className={`flex items-center justify-center gap-1 py-1.5 px-2 rounded-lg text-[10px] font-medium border transition-colors cursor-pointer ${
+                active
+                  ? 'bg-[#F59E0B]/20 border-[#FFD166]/60 text-[#FFD166]'
+                  : 'bg-[#110B06] border-[#FFB347]/15 text-[#C8B6A0] hover:text-[#FDF6EC]'
+              }`}
+            >
+              <Icon className="w-3 h-3 shrink-0" />
+              <span className="truncate">{item[locale]}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Interactive Content Area */}
+      {tab === 'appointments' && (
+        <div className="flex-1 flex flex-col gap-1.5 overflow-hidden">
+          {patients.map((p) => {
+            const isIn = checkedIn[p.id];
+            return (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => {
+                  soundEngine.playToggle(!isIn);
+                  setCheckedIn((prev) => ({ ...prev, [p.id]: !prev[p.id] }));
+                }}
+                className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[#110B06] border border-[#FFB347]/18 hover:border-[#FFD166]/45 transition-colors text-start cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-[#FDF6EC] truncate">{p.name}</div>
+                  <div className="text-[10px] text-[#8C7761] truncate">{p.dept}</div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="font-mono-tech text-[10px] text-[#FFD166]">{p.time}</span>
+                  <span
+                    className={`px-2 py-0.5 rounded-full text-[9px] font-mono-tech border ${
+                      isIn
+                        ? 'bg-[#25D366]/15 border-[#25D366]/50 text-[#25D366]'
+                        : 'bg-[#F59E0B]/10 border-[#F59E0B]/30 text-[#C8B6A0]'
+                    }`}
+                  >
+                    {isIn
+                      ? locale === 'en'
+                        ? 'Checked In'
+                        : 'حضر'
+                      : locale === 'en'
+                        ? 'Scheduled'
+                        : 'محجوز'}
+                  </span>
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      {tab === 'rx' && (
+        <div className="flex-1 rounded-xl bg-[#110B06] border border-[#FFB347]/18 p-3 flex flex-col justify-between">
+          <div>
+            <div className="text-[10px] font-mono-tech text-[#F59E0B]">
+              {locale === 'en' ? 'DIGITAL RX #NB-4821' : 'وصفة إلكترونية #NB-4821'}
+            </div>
+            <div className="text-xs font-semibold text-[#FDF6EC] mt-1">
+              {locale === 'en'
+                ? 'Direct Clinic → Pharmacy Dispatch'
+                : 'إرسال فوري من العيادة إلى الصيدلية'}
+            </div>
+            <p className="text-[11px] text-[#C8B6A0] mt-1">
+              {locale === 'en'
+                ? 'Dosage schedule, drug interaction check, and instant patient notification.'
+                : 'جدول الجرعات، ربط سجل المريض، وإشعار جاهزية الدواء لحظياً.'}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 gap-2 font-mono-tech text-[10px]">
+            <div className="rounded-lg bg-[#090604] border border-[#FFB347]/15 p-2">
+              <div className="text-[#8C7761]">{locale === 'en' ? 'STATUS' : 'الحالة'}</div>
+              <div className="text-[#25D366] font-semibold mt-0.5">
+                {locale === 'en' ? 'Dispensed' : 'تم الصرف'}
+              </div>
+            </div>
+            <div className="rounded-lg bg-[#090604] border border-[#FFB347]/15 p-2">
+              <div className="text-[#8C7761]">{locale === 'en' ? 'SYNC' : 'المزامنة'}</div>
+              <div className="text-[#FFD166] font-semibold mt-0.5">&lt; 120ms</div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {tab === 'billing' && (
+        <div className="flex-1 rounded-xl bg-[#110B06] border border-[#FFB347]/18 p-3 flex flex-col justify-between">
+          <div className="grid grid-cols-2 gap-2 font-mono-tech">
+            <div className="rounded-lg bg-[#090604] border border-[#FFB347]/15 p-2.5">
+              <div className="text-[9px] text-[#8C7761]">{locale === 'en' ? 'TODAY INVOICES' : 'فواتير اليوم'}</div>
+              <div className="text-base font-bold text-[#FFD166] mt-0.5">24</div>
+            </div>
+            <div className="rounded-lg bg-[#090604] border border-[#FFB347]/15 p-2.5">
+              <div className="text-[9px] text-[#8C7761]">{locale === 'en' ? 'COLLECTION RATE' : 'نسبة التحصيل'}</div>
+              <div className="text-base font-bold text-[#25D366] mt-0.5">98.4%</div>
+            </div>
+          </div>
+          <div className="text-[11px] text-[#C8B6A0]">
+            {locale === 'en'
+              ? 'Unified clinic & pharmacy payment ledger with instant receipts.'
+              : 'سجل مدفوعات وفواتير موحّد للعيادة والصيدلية مع إيصالات فورية.'}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function CarGpsLivePreview({ locale }: { locale: Locale }) {
   const [waypoint, setWaypoint] = useState<'bosphorus' | 'galata' | 'kadikoy'>('bosphorus');
@@ -533,6 +709,9 @@ export function AppsDigitalLab({
                     transition={{ duration: 0.2 }}
                     className="w-full h-full"
                   >
+                    {activeApp.previewType === 'nabd-clinic' && (
+                      <NabdClinicLivePreview locale={locale} />
+                    )}
                     {activeApp.previewType === 'car-gps' && <CarGpsLivePreview locale={locale} />}
                     {activeApp.previewType === 'isometric-farm' && (
                       <IsometricFarmLivePreview locale={locale} />

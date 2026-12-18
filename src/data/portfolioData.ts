@@ -110,7 +110,7 @@ export interface DigitalLabApp {
   urlDisplay: string;
   liveUrl: string;
   githubUrl: string;
-  previewType: 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
+  previewType: 'nabd-clinic' | 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
   techStack: string[];
   highlights: BilingualText[];
   architecture: ArchitectureLayer[];
@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v3';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v4';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -1061,8 +1061,78 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
 
   digitalApps: [
     {
-      id: 'car-gps',
+      id: 'nabd-clinic',
       index: '01',
+      title: {
+        en: 'NABD — Clinic & Pharmacy Management System',
+        ar: 'نبض (NABD) — نظام إدارة العيادات والصيدليات',
+      },
+      tagline: {
+        en: 'Cloud platform for medical clinics & pharmacies: appointment booking, patient records, prescriptions, billing, and realtime notifications.',
+        ar: 'نظام سحابي متكامل لإدارة العيادات الطبية والصيدليات: حجز المواعيد، ملفات المرضى، الوصفات، المدفوعات، وإشعارات لحظية متوافق مع الموبايل والكمبيوتر.',
+      },
+      status: 'LIVE',
+      urlDisplay: 'nabd.clinic',
+      liveUrl: 'https://nabd.clinic',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'nabd-clinic',
+      techStack: ['React', 'TypeScript', 'Supabase Realtime', 'Cloud SaaS', 'Mobile-First UI'],
+      highlights: [
+        {
+          en: 'End-to-end appointment scheduling, electronic patient records, and digital prescriptions',
+          ar: 'حجز المواعيد، إدارة ملفات المرضى الإلكترونية، وإصدار الوصفات الطبية بسلاسة',
+        },
+        {
+          en: 'Integrated billing & payment tracking with instant realtime notifications',
+          ar: 'إدارة المدفوعات والفواتير مع إشعارات لحظية فورية للأطباء والمرضى',
+        },
+        {
+          en: 'Fully responsive cloud experience engineered for both mobile and desktop workflows',
+          ar: 'واجهة سحابية متجاوبة بالكامل متوافقة مع الهواتف والحواسيب للعيادات والصيدليات',
+        },
+      ],
+      architecture: [
+        {
+          id: 'fe',
+          stage: { en: 'Clinic & Rx UI', ar: 'واجهة العيادة' },
+          tech: 'React + TypeScript',
+          detail: {
+            en: 'Responsive Arabic-first interface tailored for doctors, receptionists, and pharmacists.',
+            ar: 'واجهة عربية متجاوبة مصممة للأطباء وموظفي الاستقبال والصيادلة.',
+          },
+        },
+        {
+          id: 'auth',
+          stage: { en: 'Role Access', ar: 'الصلاحيات والأمان' },
+          tech: 'Cloud Auth + RBAC',
+          detail: {
+            en: 'Multi-role access separating clinics, doctors, pharmacies, and patient records.',
+            ar: 'نظام صلاحيات متعدد الأدوار لحماية خصوصية ملفات المرضى والعيادات.',
+          },
+        },
+        {
+          id: 'db',
+          stage: { en: 'Medical DB', ar: 'قاعدة البيانات' },
+          tech: 'PostgreSQL Realtime',
+          detail: {
+            en: 'Live sync for appointments, prescriptions, inventory, and payment ledgers.',
+            ar: 'مزامنة لحظية للمواعيد والوصفات الطبية والمدفوعات والإشعارات.',
+          },
+        },
+        {
+          id: 'edge',
+          stage: { en: 'Cloud Hosting', ar: 'النشر السحابي' },
+          tech: 'nabd.clinic Production',
+          detail: {
+            en: 'Fast, always-on HTTPS cloud deployment accessible across desktop and mobile.',
+            ar: 'استضافة سحابية سريعة وآمنة تعمل على مدار الساعة عبر nabd.clinic.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'car-gps',
+      index: '02',
       title: {
         en: 'Car GPS Companion & Telemetry HUD',
         ar: 'تطبيق رفيق السيارة وتتبع GPS الذكي',
@@ -1133,7 +1203,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'isometric-farm',
-      index: '02',
+      index: '03',
       title: {
         en: 'Golden Harvest — Isometric Farm Lab',
         ar: 'الحصاد الذهبي — مختبر المزرعة الأيزومترية',
@@ -1204,7 +1274,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'tayarat-archive',
-      index: '03',
+      index: '04',
       title: {
         en: 'Tayarat Waraq Digital Archive',
         ar: 'الأرشيف الرقمي لمجلة طيارات ورق',
@@ -1275,7 +1345,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
     },
     {
       id: 'spatial-gis',
-      index: '04',
+      index: '05',
       title: {
         en: 'Spatial Cartography & Layer Inspector',
         ar: 'مختبر الخرائط المكانية وطبقات الارتفاع',
