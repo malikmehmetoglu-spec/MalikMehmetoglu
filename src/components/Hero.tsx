@@ -518,12 +518,12 @@ export function Hero({
                   <span
                     className={
                       isRtl
-                        ? 'font-hero-editorial font-bold text-[#FFD166] pe-2.5'
+                        ? 'font-hero-editorial font-bold text-[#FFD166] inline-block pe-3'
                         : 'font-hero-editorial italic font-normal text-[#FFD166] pe-2.5 text-[1.12em]'
                     }
                   >
                     {data.profile.headlineAccent[locale]}
-                  </span>
+                  </span>{' '}
                   <span>{data.profile.headlineLine2[locale]}</span>
                 </span>
               </motion.h1>
