@@ -338,7 +338,7 @@ export function Hero({
         />
       </motion.div>
 
-      {/* Layer 2: Signature Hero Portrait with 3D micro-tilt, parallax, and seamless darkroom feathering */}
+      {/* Layer 2 (Desktop lg+): Full-bleed Signature Hero Portrait with 3D micro-tilt, parallax, and darkroom feathering */}
       <motion.div
         style={
           prefersReducedMotion
@@ -352,7 +352,7 @@ export function Hero({
                 opacity: exitPortraitOpacity,
               }
         }
-        className="absolute inset-x-0 top-14 sm:top-16 lg:top-16 lg:bottom-0 h-[250px] sm:h-[340px] lg:h-auto z-[2] origin-center will-change-transform"
+        className="hidden lg:block absolute inset-x-0 top-16 bottom-0 z-[2] origin-center will-change-transform"
       >
         {!imgFailed ? (
           <img
@@ -360,7 +360,7 @@ export function Hero({
             alt={data.profile.fullName[locale]}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className={`w-full h-full object-cover object-[28%_14%] sm:object-[25%_16%] lg:object-[16%_8%] select-none transition-transform duration-700 ${
+            className={`w-full h-full object-cover object-[16%_8%] select-none transition-transform duration-700 ${
               isRtl ? '-scale-x-100' : ''
             }`}
           />
@@ -375,7 +375,7 @@ export function Hero({
         {/* Desktop Seamless Edge-Feathering Vignette Mask */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background: isRtl
               ? 'linear-gradient(90deg, rgba(8,5,3,0.92) 0%, rgba(8,5,3,0.68) 42%, rgba(8,5,3,0.10) 64%, rgba(8,5,3,0.45) 100%)'
@@ -384,19 +384,10 @@ export function Hero({
         />
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-0 pointer-events-none"
+          className="absolute inset-0 pointer-events-none"
           style={{
             background:
               'linear-gradient(180deg, #080503 0%, rgba(8,5,3,0.35) 10%, rgba(8,5,3,0.0) 24%, rgba(8,5,3,0.06) 58%, rgba(8,5,3,0.88) 86%, #080503 100%)',
-          }}
-        />
-        {/* Clean Mobile Portrait Top & Bottom Feathering (keeps face 100% clear & uncropped) */}
-        <div
-          aria-hidden="true"
-          className="lg:hidden absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(8,5,3,0.55) 0%, rgba(8,5,3,0.0) 18%, rgba(8,5,3,0.0) 62%, rgba(8,5,3,0.88) 90%, #080503 100%)',
           }}
         />
       </motion.div>
@@ -415,8 +406,83 @@ export function Hero({
             ? undefined
             : { y: exitHudY, opacity: exitHudOpacity }
         }
-        className="relative z-[10] w-full max-w-[1360px] mx-auto px-4 sm:px-8 pt-[275px] sm:pt-[370px] pb-8 lg:pt-28 xl:pt-32 lg:pb-14"
+        className="relative z-[10] w-full max-w-[1360px] mx-auto px-4 sm:px-8 pt-16 sm:pt-20 pb-8 lg:pt-28 xl:pt-32 lg:pb-14"
       >
+        {/* Mobile & Tablet (< lg): Framed Editorial Portrait Card filling negative space with balanced telemetry */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          className="lg:hidden relative mb-5 rounded-[24px] overflow-hidden border border-[#FFB347]/22 bg-[#110B06] shadow-[0_20px_50px_rgba(0,0,0,0.65)] h-[290px] sm:h-[360px]"
+        >
+          <div className={`w-full h-full ${isRtl ? '-scale-x-100' : ''}`}>
+            {!imgFailed ? (
+              <img
+                src={imgSrc}
+                alt={data.profile.fullName[locale]}
+                referrerPolicy="no-referrer"
+                onError={() => setImgFailed(true)}
+                className="w-full h-full object-cover object-[14%_14%] scale-[1.18] origin-[24%_18%] select-none"
+              />
+            ) : (
+              <div className="w-full h-full bg-gradient-to-br from-[#3B1206] via-[#7C2D12] to-[#F59E0B]/40 flex items-center justify-center">
+                <span className="font-display text-5xl text-[#FFD166]/30">
+                  {data.profile.monogram}
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Editorial Warm Vignette + Bottom Gradient */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background: isRtl
+                ? 'linear-gradient(90deg, rgba(8,5,3,0.72) 0%, rgba(8,5,3,0.12) 45%, rgba(8,5,3,0.0) 75%)'
+                : 'linear-gradient(270deg, rgba(8,5,3,0.72) 0%, rgba(8,5,3,0.12) 45%, rgba(8,5,3,0.0) 75%)',
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'linear-gradient(180deg, rgba(8,5,3,0.18) 0%, rgba(8,5,3,0.0) 40%, rgba(8,5,3,0.88) 88%, #080503 100%)',
+            }}
+          />
+
+          {/* Floating Editorial Stamp occupying the warm amber space opposite gaze */}
+          <div className="absolute top-3.5 end-3.5 flex flex-col items-end gap-1.5 z-10">
+            <div className="amber-glass-strong px-2.5 py-1 rounded-full flex items-center gap-1.5 text-[10px] font-mono-tech text-[#FFD166]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#25D366]" />
+              <span className="tabular-nums">{clock || '12:00:00'}</span>
+            </div>
+            <div className="amber-glass px-2.5 py-1 rounded-xl text-end">
+              <div className="font-mono-tech text-[9px] uppercase tracking-wider text-[#F59E0B]">
+                {UI_STRINGS.hero.edition[locale]}
+              </div>
+              <div className="text-[11px] font-semibold text-[#FDF6EC] leading-tight mt-0.5">
+                {locale === 'en' ? 'Art Director · B.Arch' : 'مدير فني · معماري'}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom-anchored Name & Location Signature inside the card */}
+          <div className="absolute bottom-3 inset-x-3.5 flex items-end justify-between gap-2 z-10">
+            <div className="min-w-0">
+              <div className="font-display font-bold text-base sm:text-lg text-[#FDF6EC] leading-tight truncate">
+                {data.profile.fullName[locale]}
+              </div>
+              <div className="text-[10px] sm:text-xs text-[#C8B6A0] truncate">
+                {data.profile.location[locale]}
+              </div>
+            </div>
+            <span className="shrink-0 px-2.5 py-1 rounded-full text-[10px] font-mono-tech text-[#FFD166] bg-[#F59E0B]/15 border border-[#FFD166]/35">
+              {locale === 'en' ? '11+ YRS' : '+11 سنة'}
+            </span>
+          </div>
+        </motion.div>
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
           {/* Left-Center Portrait Breathing Column (Desktop strictly open so face, beard, gaze stay 100% unobstructed) */}
           <div className="hidden lg:flex lg:col-span-6 flex-col justify-end h-full min-h-[540px] pointer-events-none">
