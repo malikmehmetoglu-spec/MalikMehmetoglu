@@ -239,7 +239,12 @@ export function DesignExhibition({
                   }`}
                 >
                   <div className="aspect-[16/10] w-full relative">
-                    <ProjectArtwork theme={proj.visualTheme} variant="final" />
+                    <ProjectArtwork
+                      theme={proj.visualTheme}
+                      variant="final"
+                      coverImage={proj.coverImage}
+                      title={proj.title[locale]}
+                    />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#080503]/90 via-[#080503]/15 to-transparent" />
                     <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 flex items-end justify-between gap-4">
                       <div>
@@ -323,7 +328,12 @@ export function DesignExhibition({
               >
                 <div className="aspect-[16/10] overflow-hidden relative">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-105">
-                    <ProjectArtwork theme={proj.visualTheme} variant="final" />
+                    <ProjectArtwork
+                      theme={proj.visualTheme}
+                      variant="final"
+                      coverImage={proj.coverImage}
+                      title={proj.title[locale]}
+                    />
                   </div>
                 </div>
                 <div className="p-5 sm:p-6 flex items-start justify-between gap-4">
@@ -367,7 +377,12 @@ export function DesignExhibition({
               >
                 <div className="aspect-[16/10] w-full overflow-hidden relative">
                   <div className="w-full h-full transition-transform duration-500 group-hover:scale-[1.04]">
-                    <ProjectArtwork theme={proj.visualTheme} variant="final" />
+                    <ProjectArtwork
+                      theme={proj.visualTheme}
+                      variant="final"
+                      coverImage={proj.coverImage}
+                      title={proj.title[locale]}
+                    />
                   </div>
                 </div>
                 <div className="p-5 flex-1 flex flex-col justify-between gap-3">

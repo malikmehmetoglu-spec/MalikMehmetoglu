@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight, SlidersHorizontal } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, SlidersHorizontal, ExternalLink, Images } from 'lucide-react';
 import { DesignProject, Locale } from '../data/portfolioData';
 import { ProjectArtwork } from './ProjectArtwork';
 import { soundEngine } from '../utils/soundEngine';
@@ -116,6 +116,17 @@ export function CaseStudyModal({
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
+                {project.behanceUrl && (
+                  <a
+                    href={project.behanceUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold text-[#080503] bg-gradient-to-r from-[#F59E0B] to-[#FFD166] hover:brightness-110 transition-all whitespace-nowrap"
+                  >
+                    <span>{locale === 'en' ? 'Behance' : 'عرض على Behance'}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={() => navigate(-1)}
@@ -146,64 +157,106 @@ export function CaseStudyModal({
               </div>
             </div>
 
-            <div className="p-5 sm:p-7 space-y-8">
-              {/* Signature Interactive Loupe / Before-After Comparison Slider */}
-              <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech text-[#C8B6A0]">
-                  <span className="inline-flex items-center gap-1.5 text-[#FFD166]">
-                    <SlidersHorizontal className="w-3.5 h-3.5" />
-                    <span>
-                      {locale === 'en'
-                        ? 'Drag Golden Loupe to Compare Raw Grid vs. Final Output'
-                        : 'اسحب المؤشر الذهبي للمقارنة بين المخطط الأولي والعمل النهائي'}
+            <div className="p-4 sm:p-7 space-y-8">
+              {/* Full Behance Gallery Presentation OR Signature Before-After Loupe Slider */}
+              {project.galleryImages && project.galleryImages.length > 0 ? (
+                <div className="space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech text-[#C8B6A0]">
+                    <span className="inline-flex items-center gap-1.5 text-[#FFD166]">
+                      <Images className="w-3.5 h-3.5" />
+                      <span>
+                        {locale === 'en'
+                          ? `Full Project Presentation · ${project.galleryImages.length} High-Res Boards`
+                          : `العرض الكامل للمشروع · ${project.galleryImages.length} لوحة عالية الدقة`}
+                      </span>
                     </span>
-                  </span>
-                  <span className="text-[#8C7761]">{Math.round(sliderPct)}%</span>
+                    {project.behanceUrl && (
+                      <a
+                        href={project.behanceUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-[#FFD166] hover:underline"
+                      >
+                        <span>{locale === 'en' ? 'Open on Behance' : 'فتح على Behance'}</span>
+                        <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+
+                  {/* Seamless Full-Width Vertical Presentation Stack (Behance Experience) */}
+                  <div className="rounded-2xl overflow-hidden border border-[#FFB347]/20 bg-[#0A0603] divide-y divide-white/[0.04]">
+                    {project.galleryImages.map((imgUrl, idx) => (
+                      <figure key={imgUrl} className="relative w-full bg-[#0C0805]">
+                        <img
+                          src={imgUrl}
+                          alt={`${project.title[locale]} — ${idx + 1}`}
+                          referrerPolicy="no-referrer"
+                          loading={idx < 2 ? 'eager' : 'lazy'}
+                          decoding="async"
+                          className="w-full h-auto block select-none"
+                        />
+                      </figure>
+                    ))}
+                  </div>
                 </div>
-
-                <div
-                  ref={stageRef}
-                  onPointerDown={handlePointerDown}
-                  onPointerMove={handlePointerMove}
-                  onPointerUp={handlePointerUp}
-                  data-cursor="DRAG"
-                  className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#FFB347]/25 cursor-ew-resize touch-none select-none"
-                >
-                  {/* Final artwork layer (full) */}
-                  <div className="absolute inset-0">
-                    <ProjectArtwork theme={project.visualTheme} variant="final" />
+              ) : (
+                <div className="space-y-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono-tech text-[#C8B6A0]">
+                    <span className="inline-flex items-center gap-1.5 text-[#FFD166]">
+                      <SlidersHorizontal className="w-3.5 h-3.5" />
+                      <span>
+                        {locale === 'en'
+                          ? 'Drag Golden Loupe to Compare Raw Grid vs. Final Output'
+                          : 'اسحب المؤشر الذهبي للمقارنة بين المخطط الأولي والعمل النهائي'}
+                      </span>
+                    </span>
+                    <span className="text-[#8C7761]">{Math.round(sliderPct)}%</span>
                   </div>
 
-                  {/* Before / Wireframe layer (clipped via clip-path for GPU smoothness) */}
                   <div
-                    className="absolute inset-0"
-                    style={{
-                      clipPath: `inset(0 ${100 - sliderPct}% 0 0)`,
-                    }}
+                    ref={stageRef}
+                    onPointerDown={handlePointerDown}
+                    onPointerMove={handlePointerMove}
+                    onPointerUp={handlePointerUp}
+                    data-cursor="DRAG"
+                    className="relative w-full aspect-[16/10] rounded-2xl overflow-hidden border border-[#FFB347]/25 cursor-ew-resize touch-none select-none"
                   >
-                    <ProjectArtwork theme={project.visualTheme} variant="before" />
-                  </div>
+                    {/* Final artwork layer (full) */}
+                    <div className="absolute inset-0">
+                      <ProjectArtwork theme={project.visualTheme} variant="final" />
+                    </div>
 
-                  {/* Labels */}
-                  <div className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#080503]/80 backdrop-blur-sm border border-[#FFB347]/25 text-[11px] font-mono-tech text-[#FFD166]">
-                    {project.beforeLabel[locale]}
-                  </div>
-                  <div className="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#080503]/80 backdrop-blur-sm border border-[#FFB347]/25 text-[11px] font-mono-tech text-[#FDF6EC]">
-                    {project.afterLabel[locale]}
-                  </div>
+                    {/* Before / Wireframe layer (clipped via clip-path for GPU smoothness) */}
+                    <div
+                      className="absolute inset-0"
+                      style={{
+                        clipPath: `inset(0 ${100 - sliderPct}% 0 0)`,
+                      }}
+                    >
+                      <ProjectArtwork theme={project.visualTheme} variant="before" />
+                    </div>
 
-                  {/* Vertical Glowing Golden Loupe Handle */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#FFD166] via-[#F59E0B] to-[#FFD166] shadow-[0_0_18px_rgba(255,209,102,0.95)]"
-                    style={{ left: `${sliderPct}%` }}
-                  >
-                    <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#080503]/90 border-2 border-[#FFD166] flex items-center justify-center shadow-[0_0_24px_rgba(245,158,11,0.75)]">
-                      <SlidersHorizontal className="w-4 h-4 text-[#FFD166]" />
+                    {/* Labels */}
+                    <div className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded-md bg-[#080503]/80 backdrop-blur-sm border border-[#FFB347]/25 text-[11px] font-mono-tech text-[#FFD166]">
+                      {project.beforeLabel[locale]}
+                    </div>
+                    <div className="pointer-events-none absolute top-3 right-3 px-2.5 py-1 rounded-md bg-[#080503]/80 backdrop-blur-sm border border-[#FFB347]/25 text-[11px] font-mono-tech text-[#FDF6EC]">
+                      {project.afterLabel[locale]}
+                    </div>
+
+                    {/* Vertical Glowing Golden Loupe Handle */}
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute top-0 bottom-0 w-[2px] bg-gradient-to-b from-[#FFD166] via-[#F59E0B] to-[#FFD166] shadow-[0_0_18px_rgba(255,209,102,0.95)]"
+                      style={{ left: `${sliderPct}%` }}
+                    >
+                      <div className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-[#080503]/90 border-2 border-[#FFD166] flex items-center justify-center shadow-[0_0_24px_rgba(245,158,11,0.75)]">
+                        <SlidersHorizontal className="w-4 h-4 text-[#FFD166]" />
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              )}
 
               {/* Clean Unboxed Metadata Strip */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 py-5 border-y border-[#FFB347]/15">

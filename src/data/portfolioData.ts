@@ -92,6 +92,9 @@ export interface DesignProject {
   execution: BilingualText;
   outcome: BilingualText;
   featuredSpan?: 'wide' | 'tall' | 'standard';
+  coverImage?: string;
+  galleryImages?: string[];
+  behanceUrl?: string;
 }
 
 export interface ArchitectureLayer {
@@ -231,7 +234,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v8';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v9';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -803,6 +806,76 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   ],
 
   designProjects: [
+    {
+      id: 'truth-guardians-identity',
+      title: {
+        en: 'Truth Guardians Identity',
+        ar: 'هوية حُرّاس الحقيقة — Truth Guardians Identity',
+      },
+      subtitle: {
+        en: 'Complete Visual Identity, Logo System & Social Media Brand Guidelines (22 Slides)',
+        ar: 'نظام هوية بصرية متكامل، تصميم الشعار، وتطبيقات منصات التواصل الاجتماعي (22 لوحة عرض)',
+      },
+      discipline: 'Branding',
+      year: '2026',
+      client: { en: 'Truth Guardians', ar: 'حُرّاس الحقيقة — Truth Guardians' },
+      clientLogoId: 'truth-guardians',
+      role: { en: 'Art Director & Brand Identity Designer', ar: 'مدير فني ومصمم هوية بصرية' },
+      format: { en: 'Full Brand Identity · Logo · Social Media System', ar: 'هوية بصرية كاملة · شعار · نظام تواصل اجتماعي' },
+      deliverables: [
+        { en: 'Logo Architecture & Visual Identity System', ar: 'بناء الشعار ونظام الهوية البصرية الكامل' },
+        { en: 'Color Palette, Typography & Grid Guidelines', ar: 'لوحة الألوان والخطوط وقواعد الاستخدام' },
+        { en: 'Social Media Templates & Campaign Applications', ar: 'قوالب منصات التواصل وتطبيقات الحملات' },
+      ],
+      software: ['Adobe Illustrator', 'Adobe Photoshop'],
+      visualTheme: 'home-optical',
+      beforeLabel: { en: 'Brand Grid', ar: 'الشبكة البصرية' },
+      afterLabel: { en: 'Final Identity', ar: 'الهوية النهائية' },
+      challenge: {
+        en: 'Craft an authoritative, trustworthy, and contemporary visual identity for Truth Guardians capable of standing out across digital journalism and social media platforms.',
+        ar: 'ابتكار هوية بصرية موثوقة ومعاصرة لمبادرة حُرّاس الحقيقة تفرض حضورها بوضوح ومصداقية عبر المنصات الرقمية ووسائل التواصل الاجتماعي.',
+      },
+      concept: {
+        en: 'Built a cohesive brand identity anchored by a memorable logo mark, disciplined color contrast, and modular layout templates for rapid, consistent publishing.',
+        ar: 'بناء نظام هوية متماسك يرتكز على شعار رمزي قوي وتباين لوني مدروس وقوالب تصميم مرنة للنشر السريع والمتسق.',
+      },
+      execution: {
+        en: 'Developed 22 comprehensive presentation boards covering logo construction, typography, color hierarchy, stationery, and social media post applications in Illustrator and Photoshop.',
+        ar: 'تنفيذ 22 لوحة عرض متكاملة تغطي هندسة الشعار والخطوط والألوان والمطبوعات وتطبيقات منشورات التواصل الاجتماعي عبر Illustrator و Photoshop.',
+      },
+      outcome: {
+        en: 'Delivered a complete, ready-to-deploy visual identity and social media design system published on Behance.',
+        ar: 'تسليم نظام هوية بصرية وتواصل اجتماعي جاهز للتطبيق الفوري ومنشور بالكامل على Behance.',
+      },
+      featuredSpan: 'wide',
+      behanceUrl: 'https://www.behance.net/gallery/245173897/Truth-Guardians-Identity',
+      coverImage:
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1dfbd4245173897.69a7e179629fc.jpg',
+      galleryImages: [
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1dfbd4245173897.69a7e179629fc.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/236a36245173897.69a7e17963bd2.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2682f0245173897.69a7e179643f9.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2be908245173897.69a7e17966f74.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/a3dec9245173897.69a7e1796cc3d.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/6d1606245173897.69a7e1796c3cc.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/1d388d245173897.69a7e179677f3.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/df42c4245173897.69a7e17967dfa.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/51a699245173897.69a7e1796a49c.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/0c9ec0245173897.69a7e1796d16d.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/08e318245173897.69a7e1796b63b.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/53f981245173897.69a7e1796bc4d.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/78ef81245173897.69a7e179692f3.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/b630a7245173897.69a7e17965560.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/765cd3245173897.69a7e17968bb1.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/351447245173897.69a7e1796ae45.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5139fc245173897.69a7e179684ef.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2e603b245173897.69a7e179668f0.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/f12d87245173897.69a7e17964bd5.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/2dce16245173897.69a7e17969a16.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/88800f245173897.69a7e17965d3d.jpg',
+        'https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/5096fe245173897.69a7e179631d9.jpg',
+      ],
+    },
     {
       id: 'tayarat-waraq',
       title: {

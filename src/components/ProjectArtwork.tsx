@@ -4,17 +4,35 @@ interface ProjectArtworkProps {
   theme: DesignProject['visualTheme'];
   variant?: 'final' | 'before';
   className?: string;
+  coverImage?: string;
+  title?: string;
 }
 
 /**
  * Bespoke art-directed SVG/CSS compositions for each design exhibition piece
- * and its before/after loupe comparison state.
+ * and real high-resolution Behance cover photography when provided.
  */
 export function ProjectArtwork({
   theme,
   variant = 'final',
   className = '',
+  coverImage,
+  title,
 }: ProjectArtworkProps) {
+  if (coverImage && variant === 'final') {
+    return (
+      <div className={`relative w-full h-full bg-[#0C0805] overflow-hidden select-none ${className}`}>
+        <img
+          src={coverImage}
+          alt={title ?? 'Design project cover'}
+          referrerPolicy="no-referrer"
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover select-none"
+        />
+      </div>
+    );
+  }
   if (theme === 'tayarat-waraq') {
     if (variant === 'before') {
       return (
