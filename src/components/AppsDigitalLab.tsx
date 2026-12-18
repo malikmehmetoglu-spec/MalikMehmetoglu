@@ -16,6 +16,8 @@ import {
   Calendar,
   Pill,
   CreditCard,
+  RotateCw,
+  Loader2,
 } from 'lucide-react';
 import { DigitalLabApp, Locale, UI_STRINGS } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
@@ -28,6 +30,73 @@ interface AppsDigitalLabProps {
 }
 
 type DeviceFrame = 'desktop' | 'tablet' | 'mobile';
+
+/* ---------- Real Live Website Interactive Iframe Preview ---------- */
+
+function LiveWebsitePreview({
+  url,
+  title,
+  device,
+  locale,
+  reloadKey,
+}: {
+  url: string;
+  title: string;
+  device: DeviceFrame;
+  locale: Locale;
+  reloadKey: number;
+}) {
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setLoaded(false);
+  }, [url, reloadKey, device]);
+
+  // On desktop mode, render a crisp 1280px virtual viewport scaled to fit container width
+  const isDesktopScale = device === 'desktop';
+
+  return (
+    <div className="relative w-full h-full bg-[#090604] overflow-hidden">
+      {!loaded && (
+        <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2.5 bg-[#0A0603]/95">
+          <Loader2 className="w-5 h-5 text-[#F59E0B] animate-spin" />
+          <span className="font-mono-tech text-[11px] text-[#C8B6A0]">
+            {locale === 'en' ? `Loading live ${url.replace('https://', '')}...` : `جاري تحميل الموقع الفعلي...`}
+          </span>
+        </div>
+      )}
+
+      {isDesktopScale ? (
+        <div className="w-full h-full overflow-hidden">
+          <iframe
+            key={`${url}-${reloadKey}-desktop`}
+            src={url}
+            title={title}
+            onLoad={() => setLoaded(true)}
+            loading="lazy"
+            sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+            className="border-0 bg-white origin-top-left"
+            style={{
+              width: '153.85%',
+              height: '153.85%',
+              transform: 'scale(0.65)',
+            }}
+          />
+        </div>
+      ) : (
+        <iframe
+          key={`${url}-${reloadKey}-${device}`}
+          src={url}
+          title={title}
+          onLoad={() => setLoaded(true)}
+          loading="lazy"
+          sandbox="allow-same-origin allow-scripts allow-forms allow-popups allow-popups-to-escape-sandbox"
+          className="w-full h-full border-0 bg-white"
+        />
+      )}
+    </div>
+  );
+}
 
 /* ---------- Interactive Miniature Live Previews Inside Device Frame ---------- */
 
@@ -540,6 +609,7 @@ export function AppsDigitalLab({
 }: AppsDigitalLabProps) {
   const [internalId, setInternalId] = useState<string>(apps[0]?.id ?? 'car-gps');
   const [device, setDevice] = useState<DeviceFrame>('desktop');
+  const [iframeReloadKey, setIframeReloadKey] = useState(0);
   const [hoveredLayerId, setHoveredLayerId] = useState<string | null>(null);
 
   useEffect(() => {
@@ -692,14 +762,47 @@ export function AppsDigitalLab({
                   <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B]/70" />
                   <span className="w-2.5 h-2.5 rounded-full bg-[#FFD166]/70" />
                 </div>
-                <div className="px-3 py-0.5 rounded bg-[#080503]/70 border border-[#FFB347]/15 font-mono-tech text-[10px] text-[#C8B6A0] truncate max-w-[230px]">
+                <a
+                  href={activeApp.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-3 py-0.5 rounded bg-[#080503]/70 border border-[#FFB347]/15 hover:border-[#FFD166]/45 font-mono-tech text-[10px] text-[#C8B6A0] hover:text-[#FFD166] truncate max-w-[230px] transition-colors"
+                >
                   https://{activeApp.urlDisplay}
+                </a>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {activeApp.previewType === 'live-iframe' && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        soundEngine.playClick();
+                        setIframeReloadKey((k) => k + 1);
+                      }}
+                      aria-label="Reload live preview"
+                      title={locale === 'en' ? 'Reload live site' : 'إعادة تحميل الموقع'}
+                      className="p-1 rounded text-[#8C7761] hover:text-[#FFD166] transition-colors cursor-pointer"
+                    >
+                      <RotateCw className="w-3 h-3" />
+                    </button>
+                  )}
+                  <ShieldCheck className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
                 </div>
-                <ShieldCheck className="w-3.5 h-3.5 text-[#25D366] shrink-0" />
               </div>
 
-              {/* Miniature Interactive Live UI Preview */}
-              <div className={device === 'mobile' ? 'h-[350px]' : 'h-[300px]'}>
+              {/* Miniature Interactive Live UI Preview or Real Live Website Embed */}
+              <div
+                className={
+                  activeApp.previewType === 'live-iframe'
+                    ? device === 'mobile'
+                      ? 'h-[520px]'
+                      : device === 'tablet'
+                        ? 'h-[480px]'
+                        : 'h-[440px] sm:h-[480px]'
+                    : device === 'mobile'
+                      ? 'h-[350px]'
+                      : 'h-[300px]'
+                }
+              >
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeApp.id}
@@ -709,6 +812,15 @@ export function AppsDigitalLab({
                     transition={{ duration: 0.2 }}
                     className="w-full h-full"
                   >
+                    {activeApp.previewType === 'live-iframe' && (
+                      <LiveWebsitePreview
+                        url={activeApp.liveUrl}
+                        title={activeApp.title[locale]}
+                        device={device}
+                        locale={locale}
+                        reloadKey={iframeReloadKey}
+                      />
+                    )}
                     {activeApp.previewType === 'nabd-clinic' && (
                       <NabdClinicLivePreview locale={locale} />
                     )}

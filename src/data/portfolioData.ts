@@ -110,7 +110,7 @@ export interface DigitalLabApp {
   urlDisplay: string;
   liveUrl: string;
   githubUrl: string;
-  previewType: 'nabd-clinic' | 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
+  previewType: 'live-iframe' | 'nabd-clinic' | 'car-gps' | 'isometric-farm' | 'tayarat-archive' | 'spatial-gis';
   techStack: string[];
   highlights: BilingualText[];
   architecture: ArchitectureLayer[];
@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v4';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v5';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -1075,7 +1075,7 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
       urlDisplay: 'nabd.clinic',
       liveUrl: 'https://nabd.clinic',
       githubUrl: 'https://github.com/malikmehmetoglu-spec',
-      previewType: 'nabd-clinic',
+      previewType: 'live-iframe',
       techStack: ['React', 'TypeScript', 'Supabase Realtime', 'Cloud SaaS', 'Mobile-First UI'],
       highlights: [
         {
