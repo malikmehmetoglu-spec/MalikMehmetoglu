@@ -231,7 +231,7 @@ const PREVIOUS_DEFAULT_HERO_PORTRAIT =
 export const DEFAULT_HERO_PORTRAIT =
   '/assets/aistudio/Gemini_Generated_Image_6513aacc2b2c5a28_574af6af.jpeg';
 
-export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v7';
+export const STORAGE_KEY = 'liquid_amber_portfolio_cms_v8';
 
 export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -1546,6 +1546,76 @@ export const DEFAULT_PORTFOLIO_DATA: PortfolioData = {
           detail: {
             en: 'Fast production hosting with global edge caching.',
             ar: 'استضافة سحابية سريعة ومستقرة على مدار الساعة.',
+          },
+        },
+      ],
+    },
+    {
+      id: 'sr-memory',
+      index: '08',
+      title: {
+        en: 'Syrian Revolution Memory — Digital Archive',
+        ar: 'ذاكرة الثورة السورية — منصة الأرشفة والتوثيق',
+      },
+      tagline: {
+        en: 'Comprehensive digital historical archive and documentation platform preserving timelines, testimonies, and visual records.',
+        ar: 'منصة رقمية شاملة للأرشفة والتوثيق التاريخي تحفظ المحطات الزمنية والشهادات والوثائق والذاكرة البصرية بأسلوب تفاعلي منظم.',
+      },
+      status: 'LIVE',
+      urlDisplay: 'sr-memory.net/ar',
+      liveUrl: 'https://sr-memory.net/ar',
+      githubUrl: 'https://github.com/malikmehmetoglu-spec',
+      previewType: 'live-iframe',
+      techStack: ['Digital Archive', 'Multilingual Web', 'Searchable Records', 'Editorial UX'],
+      highlights: [
+        {
+          en: 'Structured historical archive organizing events, records, and multimedia documentation',
+          ar: 'أرشيف تاريخي منظم يوثّق الأحداث والشهادات والمواد البصرية والوسائط المتعددة',
+        },
+        {
+          en: 'Editorial reading experience built for clarity, preservation, and research accessibility',
+          ar: 'تجربة قراءة وبحث تحريرية مصممة للوضوح وسهولة الوصول للباحثين والجمهور',
+        },
+        {
+          en: 'Responsive multilingual architecture supporting Arabic RTL navigation across devices',
+          ar: 'بنية متعددة اللغات متجاوبة بالكامل تدعم التصفح العربي RTL على جميع الأجهزة',
+        },
+      ],
+      architecture: [
+        {
+          id: 'fe',
+          stage: { en: 'Archival UI', ar: 'واجهة الأرشيف' },
+          tech: 'Multilingual RTL Web',
+          detail: {
+            en: 'Editorial archival presentation with clear navigation across historical records.',
+            ar: 'عرض تحريري رصين يسهل استكشاف السجلات والمحطات التاريخية.',
+          },
+        },
+        {
+          id: 'index',
+          stage: { en: 'Search & Taxonomy', ar: 'الفهرسة والبحث' },
+          tech: 'Structured Archive DB',
+          detail: {
+            en: 'Categorized timelines, entries, and cross-referenced documentation.',
+            ar: 'تصنيف زمني وموضوعي منظم للمواد والوثائق التاريخية.',
+          },
+        },
+        {
+          id: 'media',
+          stage: { en: 'Visual Preservation', ar: 'حفظ الوسائط' },
+          tech: 'Optimized Media CDN',
+          detail: {
+            en: 'Fast delivery of archival imagery and editorial articles.',
+            ar: 'توزيع سريع للصور الأرشيفية والمقالات التوثيقية.',
+          },
+        },
+        {
+          id: 'edge',
+          stage: { en: 'Live Platform', ar: 'المنصة الحية' },
+          tech: 'sr-memory.net/ar',
+          detail: {
+            en: 'Reliable HTTPS hosting accessible worldwide on desktop and mobile.',
+            ar: 'استضافة موثوقة ومتاحة عالمياً عبر الحاسوب والهاتف.',
           },
         },
       ],
