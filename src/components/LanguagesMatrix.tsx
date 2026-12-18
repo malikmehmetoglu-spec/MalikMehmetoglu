@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Volume2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { LanguageProficiency, Locale, UI_STRINGS } from '../data/portfolioData';
 import { soundEngine } from '../utils/soundEngine';
 
@@ -197,39 +196,6 @@ export function LanguagesMatrix({ languages, locale }: LanguagesMatrixProps) {
             </motion.button>
           );
         })}
-      </div>
-
-      {/* Live Editorial Greeting Preview Ribbon */}
-      <div className="mt-6 amber-glass rounded-2xl p-5 sm:p-6">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeLang.id}
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-          >
-            <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-mono-tech text-[#F59E0B]">
-                <Volume2 className="w-3.5 h-3.5" />
-                <span>
-                  {activeLang.name[locale]} · {activeLang.cefr}
-                </span>
-              </div>
-              <p
-                dir={activeLang.id === 'ar' ? 'rtl' : 'ltr'}
-                className="font-editorial italic text-xl sm:text-2xl text-[#FDF6EC] leading-snug"
-              >
-                “{activeLang.greeting}”
-              </p>
-              <p className="font-mono-tech text-xs text-[#8C7761]">{activeLang.phonetic}</p>
-            </div>
-            <div className="lg:max-w-sm lg:text-end text-sm text-[#C8B6A0] pt-3 lg:pt-0 border-t lg:border-t-0 border-[#FFB347]/15">
-              {activeLang.meaning[locale]}
-            </div>
-          </motion.div>
-        </AnimatePresence>
       </div>
     </section>
   );
