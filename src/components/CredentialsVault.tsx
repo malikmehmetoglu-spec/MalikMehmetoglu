@@ -163,7 +163,7 @@ export function CredentialsVault({
     <section
       id="credentials"
       aria-labelledby="credentials-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto space-y-16"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-10 sm:space-y-16"
     >
       {/* Header */}
       <div>
@@ -172,7 +172,7 @@ export function CredentialsVault({
         </p>
         <h2
           id="credentials-heading"
-          className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+          className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
         >
           {UI_STRINGS.sections.credentialsTitle[locale]}
         </h2>

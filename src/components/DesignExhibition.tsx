@@ -92,7 +92,7 @@ export function DesignExhibition({
     <section
       id="design"
       aria-labelledby="design-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Header + View Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
@@ -102,17 +102,17 @@ export function DesignExhibition({
           </p>
           <h2
             id="design-heading"
-            className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
           >
             {UI_STRINGS.sections.designTitle[locale]}
           </h2>
-          <p className="text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
+          <p className="text-xs sm:text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
             {UI_STRINGS.sections.designSub[locale]}
           </p>
         </div>
 
         {/* View Mode Switcher: 3D Stage | Editorial Strip | Curated Grid */}
-        <div className="flex items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto">
+        <div className="flex items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar">
           {[
             { id: '3d' as const, icon: Box, en: '3D Stage', ar: 'منصة 3D' },
             { id: 'strip' as const, icon: Columns3, en: 'Editorial Strip', ar: 'شريط تحريري' },
@@ -128,7 +128,7 @@ export function DesignExhibition({
                   soundEngine.playToggle(true);
                   setViewMode(m.id);
                 }}
-                className={`relative inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`relative inline-flex items-center gap-1 sm:gap-1.5 px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active ? 'text-[#080503]' : 'text-[#C8B6A0] hover:text-[#FDF6EC]'
                 }`}
               >
@@ -161,7 +161,7 @@ export function DesignExhibition({
                   onClearClientHighlight?.();
                   onChangeFilter(disc);
                 }}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
+                className={`px-2.5 py-1 sm:px-3.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-medium transition-all whitespace-nowrap shrink-0 cursor-pointer border ${
                   isSelected
                     ? 'bg-[#F59E0B]/18 text-[#FFD166] border-[#FFD166]/55'
                     : 'bg-transparent text-[#C8B6A0] border-[#FFB347]/15 hover:text-[#FDF6EC] hover:border-[#FFB347]/35'

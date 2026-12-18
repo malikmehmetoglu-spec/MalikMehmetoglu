@@ -98,7 +98,7 @@ export function PortalsAndContact({
     <section
       id="contact"
       aria-labelledby="contact-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto space-y-12"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto space-y-8 sm:space-y-12"
     >
       {/* Header */}
       <div>
@@ -107,7 +107,7 @@ export function PortalsAndContact({
         </p>
         <h2
           id="contact-heading"
-          className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+          className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
         >
           {UI_STRINGS.sections.portalsTitle[locale]}
         </h2>
@@ -123,7 +123,7 @@ export function PortalsAndContact({
                 <span className="w-2 h-2 rounded-full bg-[#F59E0B]" />
                 <span>{locale === 'en' ? 'AVAILABLE FOR LICENSE' : 'متاح للترخيص التجاري'}</span>
               </div>
-              <h3 className="font-display font-extrabold text-2xl sm:text-3xl text-[#FDF6EC] leading-tight text-balance">
+              <h3 className="font-display font-extrabold text-xl sm:text-2xl lg:text-3xl text-[#FDF6EC] leading-tight text-balance">
                 {locale === 'en'
                   ? 'Acquire My Design Assets on Freepik'
                   : 'اقتنِ أصول التصميم التجارية على Freepik'}

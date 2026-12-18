@@ -43,7 +43,7 @@ export function ExperienceTimeline({ experiences, locale }: ExperienceTimelinePr
     <section
       id="journey"
       aria-labelledby="journey-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Header + Filter Bar */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14">
@@ -53,16 +53,16 @@ export function ExperienceTimeline({ experiences, locale }: ExperienceTimelinePr
           </p>
           <h2
             id="journey-heading"
-            className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
           >
             {UI_STRINGS.sections.journeyTitle[locale]}
           </h2>
-          <p className="text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
+          <p className="text-xs sm:text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
             {UI_STRINGS.sections.journeySub[locale]}
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar">
           {ROLE_FILTERS.map((f) => {
             const active = filter === f.id;
             return (
@@ -73,7 +73,7 @@ export function ExperienceTimeline({ experiences, locale }: ExperienceTimelinePr
                   soundEngine.playClick();
                   setFilter(f.id);
                 }}
-                className={`relative px-3.5 py-2 rounded-lg text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`relative px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active ? 'text-[#080503]' : 'text-[#C8B6A0] hover:text-[#FDF6EC]'
                 }`}
               >

@@ -59,7 +59,7 @@ export function SoftwareWorkbench({
     <section
       id="arsenal"
       aria-labelledby="arsenal-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto overflow-hidden"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto overflow-hidden"
     >
       {/* Subtle Background Interactive SVG Workflow Bridges linking Design → 3D/GIS → Cloud */}
       <svg
@@ -102,11 +102,11 @@ export function SoftwareWorkbench({
           </p>
           <h2
             id="arsenal-heading"
-            className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
           >
             {UI_STRINGS.sections.workbenchTitle[locale]}
           </h2>
-          <p className="text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
+          <p className="text-xs sm:text-sm text-[#C8B6A0] mt-2 max-w-[56ch]">
             {UI_STRINGS.sections.workbenchSub[locale]}
           </p>
         </div>
@@ -115,7 +115,7 @@ export function SoftwareWorkbench({
         <div
           role="tablist"
           aria-label="Software categories"
-          className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto"
+          className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar"
         >
           {CATEGORIES.map((cat) => {
             const active = activeCategory === cat.id;
@@ -129,7 +129,7 @@ export function SoftwareWorkbench({
                   soundEngine.playClick();
                   setActiveCategory(cat.id);
                 }}
-                className={`relative px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-[#FFD166]' : 'text-[#C8B6A0] hover:text-[#FDF6EC]'
                 }`}
               >

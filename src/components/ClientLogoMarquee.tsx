@@ -235,7 +235,7 @@ export function ClientLogoMarquee({
     <section
       id="clients"
       aria-labelledby="clients-heading"
-      className="relative py-16 sm:py-20 overflow-hidden"
+      className="relative py-12 sm:py-20 overflow-hidden"
     >
       <div className="max-w-[1320px] mx-auto px-5 sm:px-8 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
@@ -244,7 +244,7 @@ export function ClientLogoMarquee({
           </p>
           <h2
             id="clients-heading"
-            className="font-display font-bold text-2xl sm:text-3xl text-[#FDF6EC]"
+            className="font-display font-bold text-xl sm:text-3xl text-[#FDF6EC]"
           >
             {UI_STRINGS.sections.logosTitle[locale]}
           </h2>

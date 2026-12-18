@@ -320,7 +320,7 @@ export function Hero({
       id="hero"
       ref={heroRef}
       onMouseMove={handleMouseMove}
-      className="relative w-full min-h-[740px] lg:h-[100svh] lg:min-h-[760px] overflow-hidden bg-[#080503] flex flex-col justify-end lg:justify-center"
+      className="relative w-full min-h-0 lg:h-[100svh] lg:min-h-[760px] overflow-hidden bg-[#080503] flex flex-col justify-end lg:justify-center"
       style={{ perspective: 1400 }}
     >
       {/* Layer 1: Volumetric Warm Amber Depth Aura drifting inversely to pointer */}
@@ -352,7 +352,7 @@ export function Hero({
                 opacity: exitPortraitOpacity,
               }
         }
-        className="absolute inset-0 z-[2] origin-center will-change-transform"
+        className="absolute inset-x-0 top-14 sm:top-16 lg:inset-0 h-[250px] sm:h-[340px] lg:h-full z-[2] origin-center will-change-transform"
       >
         {!imgFailed ? (
           <img
@@ -360,7 +360,7 @@ export function Hero({
             alt={data.profile.fullName[locale]}
             referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
-            className={`w-full h-[58%] sm:h-[64%] lg:h-full object-cover object-[24%_18%] lg:object-[14%_20%] select-none transition-transform duration-700 ${
+            className={`w-full h-full object-cover object-[28%_14%] sm:object-[25%_16%] lg:object-[14%_20%] select-none transition-transform duration-700 ${
               isRtl ? '-scale-x-100' : ''
             }`}
           />
@@ -372,10 +372,10 @@ export function Hero({
           </div>
         )}
 
-        {/* Seamless Edge-Feathering Vignette Masks melting the amber studio backdrop into #080503 void */}
+        {/* Desktop Seamless Edge-Feathering Vignette Mask */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background: isRtl
               ? 'linear-gradient(90deg, rgba(8,5,3,0.92) 0%, rgba(8,5,3,0.68) 42%, rgba(8,5,3,0.10) 64%, rgba(8,5,3,0.45) 100%)'
@@ -384,19 +384,19 @@ export function Hero({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 pointer-events-none"
+          className="hidden lg:block absolute inset-0 pointer-events-none"
           style={{
             background:
               'linear-gradient(180deg, rgba(8,5,3,0.55) 0%, rgba(8,5,3,0.0) 22%, rgba(8,5,3,0.08) 54%, rgba(8,5,3,0.88) 84%, #080503 100%)',
           }}
         />
-        {/* Extra mobile portrait-to-content seamless scrim */}
+        {/* Clean Mobile Portrait Top & Bottom Feathering (keeps face 100% clear & uncropped) */}
         <div
           aria-hidden="true"
           className="lg:hidden absolute inset-0 pointer-events-none"
           style={{
             background:
-              'linear-gradient(180deg, rgba(8,5,3,0.28) 0%, rgba(8,5,3,0.08) 32%, rgba(8,5,3,0.85) 56%, #080503 72%)',
+              'linear-gradient(180deg, rgba(8,5,3,0.55) 0%, rgba(8,5,3,0.0) 18%, rgba(8,5,3,0.0) 62%, rgba(8,5,3,0.88) 90%, #080503 100%)',
           }}
         />
       </motion.div>
@@ -415,7 +415,7 @@ export function Hero({
             ? undefined
             : { y: exitHudY, opacity: exitHudOpacity }
         }
-        className="relative z-[10] w-full max-w-[1360px] mx-auto px-5 sm:px-8 pt-[44svh] pb-10 lg:pt-20 lg:pb-12"
+        className="relative z-[10] w-full max-w-[1360px] mx-auto px-4 sm:px-8 pt-[275px] sm:pt-[370px] pb-8 lg:pt-20 lg:pb-12"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
           {/* Left-Center Portrait Breathing Column (Desktop strictly open so face, beard, gaze stay 100% unobstructed) */}
@@ -474,27 +474,27 @@ export function Hero({
           </div>
 
           {/* Right Half Open Amber Canvas: Main Typographic & Telemetry HUD with extra breathing room from portrait */}
-          <div className="lg:col-span-6 lg:ps-8 xl:ps-12 flex flex-col gap-5">
+          <div className="lg:col-span-6 lg:ps-8 xl:ps-12 flex flex-col gap-3.5 sm:gap-5">
             {/* Live Availability Telemetry Strip (Clock + Live Cursor XY Coordinates) */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-mono-tech text-[#C8B6A0]"
+              className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[11px] sm:text-xs font-mono-tech text-[#C8B6A0]"
             >
-              <span className="inline-flex items-center gap-2 amber-glass px-3 py-1 rounded-full text-[#FDF6EC]">
-                <span className="relative flex h-2 w-2">
+              <span className="inline-flex items-center gap-1.5 sm:gap-2 amber-glass px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[#FDF6EC] max-w-full">
+                <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#25D366] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#25D366]" />
+                  <span className="relative inline-flex rounded-full h-1.5 w-1.5 sm:h-2 sm:w-2 bg-[#25D366]" />
                 </span>
-                <span className="text-[11px] tracking-wide uppercase">
+                <span className="text-[10px] sm:text-[11px] tracking-wide uppercase truncate">
                   {data.profile.availability[locale]}
                 </span>
               </span>
-              <span className="text-[#8C7761]" aria-hidden="true">
+              <span className="hidden sm:inline text-[#8C7761]" aria-hidden="true">
                 ·
               </span>
-              <span className="text-[#FFD166] tabular-nums">{clock || '12:00:00'}</span>
+              <span className="hidden sm:inline text-[#FFD166] tabular-nums">{clock || '12:00:00'}</span>
               <span className="hidden sm:inline text-[#8C7761]" aria-hidden="true">
                 ·
               </span>
@@ -509,17 +509,17 @@ export function Hero({
                 initial={{ opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-                className={`font-hero-display font-extrabold text-[clamp(2.25rem,4.3vw,3.95rem)] text-[#FDF6EC] text-balance ${
-                  isRtl ? 'leading-[1.32]' : 'leading-[1.03]'
+                className={`font-hero-display font-extrabold text-[1.75rem] sm:text-[2.6rem] lg:text-[clamp(2.5rem,4.3vw,3.95rem)] text-[#FDF6EC] text-balance ${
+                  isRtl ? 'leading-[1.28]' : 'leading-[1.06]'
                 }`}
               >
                 <span className="block">{data.profile.headlineLine1[locale]}</span>
-                <span className="block mt-1">
+                <span className="block mt-0.5 sm:mt-1">
                   <span
                     className={
                       isRtl
-                        ? 'font-hero-editorial font-bold text-[#FFD166] inline-block pe-3'
-                        : 'font-hero-editorial italic font-normal text-[#FFD166] pe-2.5 text-[1.12em]'
+                        ? 'font-hero-editorial font-bold text-[#FFD166] inline-block pe-2 sm:pe-3'
+                        : 'font-hero-editorial italic font-normal text-[#FFD166] pe-2 sm:pe-2.5 text-[1.1em]'
                     }
                   >
                     {data.profile.headlineAccent[locale]}
@@ -529,8 +529,8 @@ export function Hero({
               </motion.h1>
 
               {/* Rotating Role Ticker */}
-              <div className="h-8 flex items-center gap-2.5 pt-1 overflow-hidden">
-                <Compass className="w-4 h-4 text-[#F59E0B] shrink-0" />
+              <div className="h-6 sm:h-8 flex items-center gap-2 pt-0.5 overflow-hidden">
+                <Compass className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F59E0B] shrink-0" />
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={`${locale}-${roleIndex}`}
@@ -538,12 +538,12 @@ export function Hero({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -12 }}
                     transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-sm sm:text-base font-medium text-[#FFD166]"
+                    className="text-xs sm:text-base font-medium text-[#FFD166] truncate"
                   >
                     {data.profile.roles[roleIndex]?.[locale]}
                   </motion.span>
                 </AnimatePresence>
-                <span className="text-xs text-[#8C7761] hidden sm:inline">
+                <span className="text-xs text-[#8C7761] hidden sm:inline shrink-0">
                   — {data.profile.location[locale]}
                 </span>
               </div>
@@ -554,7 +554,7 @@ export function Hero({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
-              className="text-sm sm:text-[15px] leading-relaxed text-[#C8B6A0] max-w-[54ch]"
+              className="text-xs sm:text-[15px] leading-relaxed text-[#C8B6A0] max-w-[54ch]"
             >
               {data.profile.bio[locale]}
             </motion.p>
@@ -564,7 +564,7 @@ export function Hero({
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-wrap items-center gap-3 pt-1"
+              className="flex flex-wrap items-center gap-2 sm:gap-3 pt-0.5"
             >
               <motion.button
                 type="button"
@@ -575,10 +575,10 @@ export function Hero({
                   onExploreProjects();
                 }}
                 data-cursor="VIEW"
-                className="group relative inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-semibold text-sm text-[#080503] bg-gradient-to-r from-[#FF9100] via-[#F59E0B] to-[#FFD166] shadow-[0_0_32px_rgba(245,158,11,0.42)] hover:shadow-[0_0_44px_rgba(255,209,102,0.62)] transition-shadow whitespace-nowrap shrink-0 cursor-pointer"
+                className="group relative inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3 rounded-full font-semibold text-xs sm:text-sm text-[#080503] bg-gradient-to-r from-[#FF9100] via-[#F59E0B] to-[#FFD166] shadow-[0_0_24px_rgba(245,158,11,0.38)] hover:shadow-[0_0_44px_rgba(255,209,102,0.62)] transition-shadow whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <span>{UI_STRINGS.hero.exploreCta[locale]}</span>
-                <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </motion.button>
 
               <motion.button
@@ -590,9 +590,9 @@ export function Hero({
                   onOpenContact();
                 }}
                 data-cursor="CHAT"
-                className="inline-flex items-center gap-2.5 px-6 py-3 rounded-full font-medium text-sm text-[#FDF6EC] amber-glass hover:border-[#25D366]/60 hover:bg-[#25D366]/10 transition-all whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 sm:gap-2.5 px-4 py-2.5 sm:px-6 sm:py-3 rounded-full font-medium text-xs sm:text-sm text-[#FDF6EC] amber-glass hover:border-[#25D366]/60 hover:bg-[#25D366]/10 transition-all whitespace-nowrap shrink-0 cursor-pointer"
               >
-                <MessageCircle className="w-4 h-4 text-[#25D366]" />
+                <MessageCircle className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#25D366]" />
                 <span>{UI_STRINGS.hero.talkCta[locale]}</span>
               </motion.button>
             </motion.div>
@@ -602,14 +602,14 @@ export function Hero({
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.32, ease: [0.16, 1, 0.3, 1] }}
-              className="grid grid-cols-3 gap-2.5 sm:gap-3 pt-1"
+              className="grid grid-cols-3 gap-2 sm:gap-3 pt-0.5"
             >
               {data.heroStats.map((stat) => (
-                <MagneticTiltCard key={stat.id} className="p-3 sm:p-4">
-                  <div className="text-xl sm:text-2xl font-bold text-[#FFD166]">
+                <MagneticTiltCard key={stat.id} className="p-2.5 sm:p-4">
+                  <div className="text-base sm:text-2xl font-bold text-[#FFD166]">
                     <CountUpNumber value={stat.value} suffix={stat.suffix} />
                   </div>
-                  <div className="mt-1 text-[11px] sm:text-xs text-[#C8B6A0] leading-snug">
+                  <div className="mt-0.5 sm:mt-1 text-[10px] sm:text-xs text-[#C8B6A0] leading-snug">
                     {stat.label[locale]}
                   </div>
                 </MagneticTiltCard>
@@ -649,14 +649,14 @@ export function Hero({
             </motion.div>
 
             {/* Mobile Condensed Horizontal Marquee Strip */}
-            <div className="md:hidden overflow-hidden -mx-5 px-5 pt-1">
-              <div className="animate-marquee-slow gap-2">
+            <div className="md:hidden overflow-hidden w-full pt-0.5">
+              <div className="animate-marquee-slow gap-1.5">
                 {[...data.heroToolChips, ...data.heroToolChips].map((chip, idx) => (
                   <button
                     key={`${chip}-${idx}`}
                     type="button"
                     onClick={() => onSelectToolChip(chip)}
-                    className="px-3 py-1.5 rounded-full text-xs font-mono-tech text-[#C8B6A0] amber-glass whitespace-nowrap shrink-0"
+                    className="px-2.5 py-1 rounded-full text-[10px] font-mono-tech text-[#C8B6A0] amber-glass whitespace-nowrap shrink-0"
                   >
                     {chip}
                   </button>

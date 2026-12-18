@@ -221,7 +221,7 @@ export default function App() {
   )}`;
 
   return (
-    <div className="min-h-screen bg-[#080503] text-[#FDF6EC] relative selection:bg-[#F59E0B]/30 selection:text-[#FFD166]">
+    <div className="min-h-screen bg-[#080503] text-[#FDF6EC] relative overflow-x-clip selection:bg-[#F59E0B]/30 selection:text-[#FFD166]">
       {/* Subtle Full-Screen SVG fractalNoise Film-Grain Overlay (opacity 0.03) */}
       <svg
         aria-hidden="true"
@@ -374,7 +374,7 @@ export default function App() {
       </footer>
 
       {/* Persistent Compact Bottom-Right Floating Action Cluster (WhatsApp + Ask My CV Concierge) */}
-      <div className="screen-only fixed bottom-5 right-4 sm:right-6 z-[85] flex items-center gap-2.5">
+      <div className="screen-only fixed bottom-3.5 right-3 sm:bottom-5 sm:right-6 z-[85] flex items-center gap-2 sm:gap-2.5">
         {/* Local Resume Concierge Orb */}
         <button
           type="button"
@@ -384,7 +384,7 @@ export default function App() {
           }}
           aria-label="Open Ask My CV Concierge"
           data-cursor="ASK"
-          className="w-11 h-11 rounded-full amber-glass-strong border-[#FFD166]/40 text-[#FFD166] hover:bg-[#F59E0B]/20 hover:border-[#FFD166]/75 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.65)] transition-all cursor-pointer"
+          className="w-10 h-10 sm:w-11 sm:h-11 rounded-full amber-glass-strong border-[#FFD166]/40 text-[#FFD166] hover:bg-[#F59E0B]/20 hover:border-[#FFD166]/75 flex items-center justify-center shadow-[0_10px_30px_rgba(0,0,0,0.65)] transition-all cursor-pointer"
         >
           <Sparkles className="w-4 h-4" />
         </button>
@@ -397,13 +397,13 @@ export default function App() {
           onClick={() => soundEngine.playClick()}
           aria-label="Chat on WhatsApp"
           data-cursor="CHAT"
-          className="group relative flex items-center gap-0 hover:gap-2.5 h-11 px-3 hover:px-4 rounded-full bg-[#0C0805]/90 backdrop-blur-xl border border-[#25D366]/55 shadow-[0_0_26px_rgba(37,211,102,0.28)] hover:shadow-[0_0_34px_rgba(37,211,102,0.48)] transition-all duration-300"
+          className="group relative flex items-center gap-0 sm:hover:gap-2.5 h-10 px-2.5 sm:h-11 sm:px-3 sm:hover:px-4 rounded-full bg-[#0C0805]/90 backdrop-blur-xl border border-[#25D366]/55 shadow-[0_0_22px_rgba(37,211,102,0.28)] hover:shadow-[0_0_34px_rgba(37,211,102,0.48)] transition-all duration-300"
         >
           <span className="relative flex items-center justify-center">
             <span className="absolute -inset-1 rounded-full bg-[#25D366]/25 animate-ping opacity-60" />
-            <MessageCircle className="relative w-5 h-5 text-[#25D366]" />
+            <MessageCircle className="relative w-4 h-4 sm:w-5 sm:h-5 text-[#25D366]" />
           </span>
-          <span className="max-w-0 overflow-hidden group-hover:max-w-[210px] transition-all duration-300 whitespace-nowrap text-xs font-medium text-[#FDF6EC]">
+          <span className="hidden sm:inline max-w-0 overflow-hidden group-hover:max-w-[210px] transition-all duration-300 whitespace-nowrap text-xs font-medium text-[#FDF6EC]">
             {locale === 'en' ? 'Chat on WhatsApp · Quick Reply' : 'تواصل عبر واتساب · رد سريع'}
           </span>
         </a>

@@ -92,15 +92,15 @@ export function Navbar({
       />
 
       <header
-        className={`fixed top-3 left-0 right-0 z-[90] px-3 sm:px-6 transition-all duration-300 screen-only ${
+        className={`fixed top-2.5 sm:top-3 left-0 right-0 z-[90] px-2.5 sm:px-6 transition-all duration-300 screen-only ${
           scrolled ? 'translate-y-0' : 'translate-y-0'
         }`}
       >
         <div
-          className={`mx-auto max-w-[1320px] rounded-full px-3 sm:px-5 h-13 flex items-center justify-between gap-4 transition-all duration-300 ${
+          className={`mx-auto max-w-[1320px] rounded-full px-2.5 sm:px-5 h-11 sm:h-13 flex items-center justify-between gap-1.5 sm:gap-4 transition-all duration-300 overflow-hidden ${
             scrolled
               ? 'amber-glass-strong shadow-[0_14px_45px_rgba(0,0,0,0.65)]'
-              : 'bg-[#080503]/45 backdrop-blur-md border border-[#FFB347]/15'
+              : 'bg-[#080503]/55 backdrop-blur-md border border-[#FFB347]/15'
           }`}
         >
           {/* Brand Logo */}
@@ -112,13 +112,13 @@ export function Navbar({
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
             aria-label={brandName}
-            className="flex items-center whitespace-nowrap shrink-0 group py-1"
+            className="flex items-center whitespace-nowrap shrink-0 group py-1 min-w-0"
             data-cursor="HOME"
           >
             <img
               src="/assets/logo/logo-white.png"
               alt={brandName}
-              className="h-7 sm:h-8 w-auto object-contain opacity-95 group-hover:opacity-100 group-hover:drop-shadow-[0_0_12px_rgba(255,209,102,0.45)] transition-all duration-300 select-none"
+              className="h-5 sm:h-7 md:h-8 w-auto max-w-[110px] sm:max-w-none object-contain opacity-95 group-hover:opacity-100 group-hover:drop-shadow-[0_0_12px_rgba(255,209,102,0.45)] transition-all duration-300 select-none"
             />
           </a>
 
@@ -155,7 +155,7 @@ export function Navbar({
           </nav>
 
           {/* Right Quick Utility Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -164,7 +164,7 @@ export function Navbar({
               }}
               aria-label="Open Command Palette"
               data-cursor="FIND"
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs text-[#C8B6A0] hover:text-[#FDF6EC] bg-white/[0.04] hover:bg-white/[0.08] border border-[#FFB347]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-1.5 rounded-full text-xs text-[#C8B6A0] hover:text-[#FDF6EC] bg-white/[0.04] hover:bg-white/[0.08] border border-[#FFB347]/15 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Search className="w-3.5 h-3.5 text-[#F59E0B]" />
               <span className="hidden xl:inline">{UI_STRINGS.nav.search[locale]}</span>
@@ -178,9 +178,9 @@ export function Navbar({
                 onToggleLocale();
               }}
               aria-label="Switch Language"
-              className="flex items-center gap-1 px-2.5 py-1.5 rounded-full text-xs font-mono-tech text-[#FDF6EC] bg-white/[0.04] hover:bg-[#F59E0B]/15 border border-[#FFB347]/15 hover:border-[#F59E0B]/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="flex items-center gap-1 px-2 py-1 sm:px-2.5 sm:py-1.5 rounded-full text-[11px] sm:text-xs font-mono-tech text-[#FDF6EC] bg-white/[0.04] hover:bg-[#F59E0B]/15 border border-[#FFB347]/15 hover:border-[#F59E0B]/40 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              <Globe className="w-3.5 h-3.5 text-[#F59E0B]" />
+              <Globe className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-[#F59E0B]" />
               <span>{locale === 'en' ? 'AR' : 'EN'}</span>
             </button>
 
@@ -189,7 +189,7 @@ export function Navbar({
               onClick={onToggleSound}
               aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
               title={soundEnabled ? 'Sound FX: On' : 'Sound FX: Off'}
-              className={`p-2 rounded-full border transition-colors shrink-0 cursor-pointer ${
+              className={`p-1.5 sm:p-2 rounded-full border transition-colors shrink-0 cursor-pointer ${
                 soundEnabled
                   ? 'text-[#FFD166] bg-[#F59E0B]/15 border-[#F59E0B]/45'
                   : 'text-[#8C7761] hover:text-[#FDF6EC] bg-white/[0.03] border-[#FFB347]/15'
@@ -218,9 +218,9 @@ export function Navbar({
                 setMobileMenuOpen((v) => !v);
               }}
               aria-label="Toggle Menu"
-              className="lg:hidden p-2 rounded-full text-[#FDF6EC] bg-white/[0.05] border border-[#FFB347]/20 cursor-pointer"
+              className="lg:hidden p-1.5 sm:p-2 rounded-full text-[#FDF6EC] bg-white/[0.05] border border-[#FFB347]/20 cursor-pointer shrink-0"
             >
-              {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+              {mobileMenuOpen ? <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Menu className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
           </div>
         </div>

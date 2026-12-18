@@ -53,7 +53,7 @@ export function SkillsRadar({ axes, locale, onOpenProofProject }: SkillsRadarPro
     <section
       id="skills"
       aria-labelledby="skills-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Header + Mode Switcher */}
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -63,17 +63,17 @@ export function SkillsRadar({ axes, locale, onOpenProofProject }: SkillsRadarPro
           </p>
           <h2
             id="skills-heading"
-            className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
           >
             {UI_STRINGS.sections.radarTitle[locale]}
           </h2>
-          <p className="text-sm text-[#C8B6A0] mt-2 max-w-[54ch]">
+          <p className="text-xs sm:text-sm text-[#C8B6A0] mt-2 max-w-[54ch]">
             {UI_STRINGS.sections.radarSub[locale]}
           </p>
         </div>
 
         {/* Mode Toggle */}
-        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto">
+        <div className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-[#110B06]/90 border border-[#FFB347]/16 self-start lg:self-auto max-w-full overflow-x-auto no-scrollbar">
           {MODES.map((m) => {
             const active = mode === m.id;
             return (
@@ -84,7 +84,7 @@ export function SkillsRadar({ axes, locale, onOpenProofProject }: SkillsRadarPro
                   soundEngine.playToggle(true);
                   setMode(m.id);
                 }}
-                className={`relative px-3.5 py-2 text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`relative px-2.5 py-1.5 sm:px-3.5 sm:py-2 text-[11px] sm:text-xs font-medium rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   active ? 'text-[#080503]' : 'text-[#C8B6A0] hover:text-[#FDF6EC]'
                 }`}
               >

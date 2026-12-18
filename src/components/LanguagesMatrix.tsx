@@ -38,7 +38,7 @@ export function LanguagesMatrix({ languages, locale }: LanguagesMatrixProps) {
     <section
       id="languages"
       aria-labelledby="languages-heading"
-      className="relative py-20 sm:py-24 px-5 sm:px-8 max-w-[1320px] mx-auto"
+      className="relative py-12 sm:py-20 lg:py-24 px-4 sm:px-8 max-w-[1320px] mx-auto"
     >
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
@@ -48,7 +48,7 @@ export function LanguagesMatrix({ languages, locale }: LanguagesMatrixProps) {
           </p>
           <h2
             id="languages-heading"
-            className="font-display font-bold text-3xl sm:text-4xl text-[#FDF6EC] text-balance"
+            className="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-[#FDF6EC] text-balance"
           >
             {UI_STRINGS.sections.languagesTitle[locale]}
           </h2>
